@@ -1,6 +1,6 @@
 // Chula — fotos térmicas en WebGL.
 // Base: la foto en gris con textura de puntos. Donde pasa el mouse o el dedo, aparece la paleta Chula
-// (morado, cian, verde, lima, amarillo, magenta) y se va enfriando sola. Si no hay WebGL, quedan las fotos normales.
+// (vino, rojo, coral y crema) y se va enfriando sola. Si no hay WebGL, quedan las fotos normales.
 (() => {
   const C = window.CHULA; if (!C) return;
   let pendiente = false;
@@ -19,15 +19,14 @@
     float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(0.5,a.y*0.75)));}
     float bayer(vec2 a){return b2(0.5*a)*0.25+b2(a);}
     vec3 paleta(float t){
-      vec3 c0=vec3(.141,.063,.369),c1=vec3(.533,0.,1.),c2=vec3(0.,.976,1.),c3=vec3(.102,1.,.29),
-           c4=vec3(.91,.988,.176),c5=vec3(1.,.855,0.),c6=vec3(.973,0.,1.),c7=vec3(.984,.918,.969);
-      if(t<.18)return mix(c0,c1,t/.18);
-      if(t<.34)return mix(c1,c2,(t-.18)/.16);
-      if(t<.48)return mix(c2,c3,(t-.34)/.14);
-      if(t<.60)return mix(c3,c4,(t-.48)/.12);
-      if(t<.72)return mix(c4,c5,(t-.60)/.12);
-      if(t<.85)return mix(c5,c6,(t-.72)/.13);
-      return mix(c6,c7,(t-.85)/.15);
+      vec3 c0=vec3(.071,.012,.102),c1=vec3(.29,.039,.239),c2=vec3(.612,.051,.169),c3=vec3(.878,.078,.118),
+           c4=vec3(1.,.231,.184),c5=vec3(1.,.604,.478),c6=vec3(1.,.918,.878);
+      if(t<.2)return mix(c0,c1,t/.2);
+      if(t<.4)return mix(c1,c2,(t-.2)/.2);
+      if(t<.58)return mix(c2,c3,(t-.4)/.18);
+      if(t<.74)return mix(c3,c4,(t-.58)/.16);
+      if(t<.88)return mix(c4,c5,(t-.74)/.14);
+      return mix(c5,c6,(t-.88)/.12);
     }
     void main(){
       vec2 celda=floor(gl_FragCoord.xy/uPx);
@@ -125,7 +124,7 @@
   addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") en(e.clientX, e.clientY, 0.55); }, { passive: true });
   addEventListener("touchstart", (e) => { for (const t of e.touches) en(t.clientX, t.clientY, 0.9); }, { passive: true });
   addEventListener("touchmove", (e) => { for (const t of e.touches) en(t.clientX, t.clientY, 0.6); }, { passive: true });
-  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("scroll", pedir, { passive: true, capture: true });
 
   // pista: cuando una foto llega al centro por primera vez, aparece una mancha de color
   const io = new IntersectionObserver((es) => es.forEach((x) => {
