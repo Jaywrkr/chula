@@ -26,19 +26,32 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 .cont .barra{position:relative;width:60px;height:3px;background:var(--linea);overflow:hidden}
 .cont .barra i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--vino),var(--rojo),#ff9a7a);transition:transform .6s var(--ease)}
 
-/* Home: foto térmica + sellos */
-.home{position:relative;margin:0 var(--m);height:calc(100svh - 64px - var(--top) - 18px);min-height:480px;overflow:hidden;background:var(--vino);touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
-.home .capa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease,transform 8s linear;transform:scale(1.04)}
-.home .capa.on{opacity:1;transform:scale(1)}
-.home .sellos{position:absolute;inset:0;pointer-events:none}
-.sello{position:absolute;left:0;top:0;background:var(--c);-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat;animation:sella .5s var(--ease) both;will-change:transform,opacity}
+/* Home: collage térmico iridiscente + sellos blancos + detalles */
+.home{position:relative;margin:0 var(--m);height:calc(100svh - 64px - var(--top) - 18px);min-height:480px;overflow:hidden;background:#8d8b86 url(/assets/collage/fondo.webp) center/cover;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:crosshair}
+.collage,.detalles,.sellos{position:absolute;inset:0;pointer-events:none}
+.collage{z-index:1}.detalles{z-index:2}.sellos{z-index:3}.home .info{z-index:4}
+.pieza{position:absolute;left:0;top:0;height:auto;transform-origin:50% 100%;will-change:transform;filter:drop-shadow(0 10px 18px rgba(20,4,30,.35));animation:brota .9s var(--ease) both}
+.pieza img{display:block;height:100%;width:auto;transform:rotate(var(--r));transition:transform .5s var(--ease)}
+@keyframes brota{from{opacity:0;scale:.55}to{opacity:1;scale:1}}
+.det{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r));animation:aparece .6s ease both;color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.det.cruz{font-family:var(--sans);font-weight:300;font-size:26px;line-height:1;color:#fff}
+.det.est{color:var(--rojo);font-size:22px;filter:drop-shadow(0 0 6px rgba(224,20,30,.6))}
+.det.pill{padding:6px 12px;border-radius:999px;background:var(--lima);color:var(--tinta)}
+.det.pill.r{background:var(--rojo);color:#fff}
+.det.pill.b{background:#fff;color:var(--tinta)}
+.det.cod{padding:3px 6px;background:var(--tinta);color:#fff}
+.det.barra{width:90px;height:26px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 12px)}
+.det.regla{width:120px;height:10px;border-bottom:1px solid #fff;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 10px) bottom/100% 6px no-repeat}
+.det.circ{width:58px;height:58px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:9px}
+.det.jp{writing-mode:vertical-rl;font-family:var(--sans);font-size:13px;letter-spacing:.4em}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.sello{position:absolute;left:0;top:0;background:#fff;-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat;animation:sella .45s var(--ease) both;will-change:transform,opacity}
 .sello.sale{animation:se-va .8s ease forwards}
-@keyframes sella{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.5)}100%{opacity:.95;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
+@keyframes sella{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.6)}100%{opacity:.97;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
 @keyframes se-va{to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.8)}}
-.home .info{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:14px;padding:18px 20px;color:#ffeae0;pointer-events:none;mix-blend-mode:difference}
-.home .lema{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,36px);line-height:1}
-.home .pista{text-align:right}
-.home .vert{position:absolute;right:16px;top:16px;writing-mode:vertical-rl;color:#ffeae0;font-size:12px;letter-spacing:.5em;pointer-events:none}
+.home .info{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:14px;padding:16px 18px;pointer-events:none;background:linear-gradient(transparent,rgba(23,4,32,.55))}
+.home .lema{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.6vw,36px);line-height:1;color:#fff}
+.home .pista{text-align:right;color:#fff}
 
 /* Cinta de texto */
 .cinta{overflow:hidden;border-block:1px solid var(--tinta);margin:5vh 0;padding:12px 0;white-space:nowrap}
@@ -65,7 +78,7 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 html.gl .foto img{visibility:hidden}html.gl .foto .marco{background:transparent}
 .foto figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:8px;color:var(--gris)}
 .foto figcaption .n::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--linea);vertical-align:1px;transition:background .5s}
-.foto.descubierta figcaption .n::before{background:var(--rojo)}
+.foto.descubierta figcaption .n::before{background:linear-gradient(135deg,#d6101f,#ff5a3a,#6fd6ff)}
 .foto button{position:absolute;inset:0;width:100%;cursor:inherit}
 .fin-carril{flex:none;display:grid;align-content:end;gap:10px;width:180px;padding-bottom:30px;color:var(--gris)}
 
@@ -114,6 +127,8 @@ html.gl .foto img{visibility:hidden}html.gl .foto .marco{background:transparent}
 canvas.gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:3;pointer-events:none}
 
 @media (max-width:899px){
+  .home{background-image:url(/assets/collage/fondo-m.webp)}
+  .det.barra,.det.regla{display:none}
   .cab .marca{width:70px}.cont .t{display:none}
   .home{height:calc(100svh - 58px - var(--top) - 70px)}
   .tira-cab{grid-template-columns:auto 1fr;row-gap:12px}
