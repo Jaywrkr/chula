@@ -2,7 +2,7 @@
 
 Web tipo galería (no tienda) de **Chula Streetwear**, la marca de Luna. Dirección: revista de moda callejera de Tokio — grilla, mucho espacio, textos verticales, un solo neón por capítulo.
 
-- **Producción:** https://chula.vercel.app
+- **Producción:** https://chulastreetwear.vercel.app
 - **Sin dependencias:** HTML, CSS y JS a mano. Sin funciones de servidor.
 
 ## Estructura
