@@ -1,213 +1,151 @@
-// Chula — Línea Chula. Sin dependencias.
+// Chula — galería térmica. Estructura, visor, "Ver todo", contador y símbolos de la entrada.
 (() => {
-  const FOTOS = window.CHULA_FOTOS;
+  const F = window.CHULA_FOTOS;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
-  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
-
-  // Estaciones de la Línea Chula
-  const EST = [
-    { id: "inicio", cod: "C00", t: "Entrada", kana: "入口", c: "var(--lima)" },
-    { id: "calle", cod: "C01", t: "Calle", kana: "カジェ", c: "var(--amarillo)", fecha: "Sesión I · Jul 2023",
-      p: "Grafiti, una puerta azul, una tienda de películas y una librería que ya no cabe en sí misma." },
-    { id: "azulejo", cod: "C02", t: "Azulejo", kana: "アスレホ", c: "var(--magenta)", fecha: "Sesión II · Jul 2023",
-      p: "Una pared de azulejos dibujados a mano y prendas que parecen salir del mismo dibujo." },
-    { id: "estudio", cod: "C03", t: "Estudio", kana: "エストゥディオ", c: "var(--cian)", fecha: "Sesión III · Nov 2023",
-      p: "Fondo crema y nada que distraiga. Solo la ropa y quien la lleva." },
-    { id: "glam", cod: "C04", t: "Líneas", kana: "乗換", c: "var(--morado)" },
-    { id: "fin", cod: "C05", t: "Fin", kana: "終点", c: "var(--verde)" },
-  ];
-  const RITMO = [
-    { h: "76%", al: "flex-start", wm: "86%", lado: "" },
-    { h: "56%", al: "flex-end", wm: "62%", lado: "d" },
-    { h: "68%", al: "center", wm: "74%", lado: "c" },
-    { h: "82%", al: "flex-end", wm: "88%", lado: "" },
-    { h: "52%", al: "flex-start", wm: "58%", lado: "d" },
-    { h: "70%", al: "center", wm: "78%", lado: "" },
-  ];
-  const src = (f, s) => `/assets/img/${f.src}${s ? "-s" : ""}.webp`;
   const dos = (n) => String(n).padStart(2, "0");
+  const src = (f, s) => `/assets/img/${f.src}${s ? "-s" : ""}.webp`;
+
+  const CAPS = [
+    { id: "calle", num: "01", t: "Calle", fecha: "Julio 2023", fotos: [...F.hero, ...F.calle],
+      p: "Grafiti, una puerta azul, una tienda de películas y una librería que ya no cabe en sí misma." },
+    { id: "azulejo", num: "02", t: "Azulejo", fecha: "Julio 2023", fotos: F.azulejo,
+      p: "Una pared de azulejos dibujados a mano y prendas que parecen salir del mismo dibujo." },
+    { id: "estudio", num: "03", t: "Estudio", fecha: "Noviembre 2023", fotos: F.estudio,
+      p: "Fondo crema y nada que distraiga. Solo la ropa y quien la lleva." },
+  ];
   const todas = [];
+  const PATRON = ["r1a", "r2", "r1b", "r3"];
+  const CUANTAS = { r1a: 1, r1b: 1, r2: 2, r3: 3, rh: 1 };
 
-  // Portada
-  const hero = FOTOS.hero[0];
-  todas.push({ ...hero, est: EST[0], n: 0, de: 0 });
-  $("#portada-foto button").addEventListener("click", () => abrir(0));
-  $("#ruta").innerHTML = EST.slice(1, 4).map((e) =>
-    `<button type="button" data-ir="${e.id}" style="--c:${e.c}"><b>${e.cod}</b>${e.t}</button>`).join("");
-
-  // Estaciones con fotos
   const cont = $("#capitulos");
-  [1, 2, 3].forEach((k, ci) => {
-    const e = EST[k], ant = EST[k - 1], sig = EST[k + 1];
-    const lista = FOTOS[e.id];
+  CAPS.forEach((c) => {
     const sec = document.createElement("section");
-    sec.className = "cap"; sec.id = e.id;
-    sec.style.setProperty("--acento", e.c);
-    sec.innerHTML = `<div class="pin"><div class="track">
-      <header class="cartel">
-        <div class="placa" role="img" aria-label="Estación ${e.t}">
-          <div class="cuerpo">
-            <span class="cod">C<small>${e.cod.slice(1)}</small></span>
-            <span class="kana" lang="ja">${e.kana}</span>
-            <span class="rom">${e.t}</span>
-          </div>
-          <div class="vecinas"><span>← ${ant.t}<span class="jp" lang="ja">${ant.kana}</span></span><span>${sig.t} →<span class="jp" lang="ja">${sig.kana}</span></span></div>
-        </div>
-        <h2 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${e.t}</h2>
-        <p>${e.p}</p>
-        <div class="meta mono"><i></i>${e.fecha}<span>·</span>${lista.length} fotos</div>
-      </header></div></div>`;
-    const track = $(".track", sec);
-    lista.forEach((f, i) => {
-      const r = RITMO[(i + ci * 2) % RITMO.length];
-      const idx = todas.length;
-      todas.push({ ...f, est: e, n: i + 1, de: lista.length });
-      const horiz = f.w > f.h;
-      const fig = document.createElement("figure");
-      fig.className = `foto ${r.lado}`;
-      fig.style.cssText = `--ar:${f.w} / ${f.h};--c:${f.c};--h:${horiz ? "50%" : r.h};--al:${r.al};--wm:${horiz ? "100%" : r.wm}`;
-      fig.innerHTML = `<div class="marco"><img loading="lazy" decoding="async" alt="${e.t}, foto ${i + 1} de ${lista.length}"
-        srcset="${src(f, 1)} 800w, ${src(f)} 1800w" sizes="(min-width:900px) 46vw, 88vw" src="${src(f, 1)}"></div>
-        <figcaption class="mono"><span class="i">${e.cod} · ${dos(i + 1)} / ${dos(lista.length)}</span><span>${e.t}</span></figcaption>
-        <button aria-label="Ver foto ${i + 1} de ${e.t} en grande"></button>`;
-      $("button", fig).addEventListener("click", () => abrir(idx));
-      track.appendChild(fig);
-    });
+    sec.className = "cap"; sec.id = c.id;
+    sec.innerHTML = `<header class="cap-cab">
+        <span class="num">${c.num}</span><h2>${c.t}</h2><p>${c.p}</p>
+        <div class="meta mono"><span>${c.fecha}</span><span>${c.fotos.length} fotos</span></div>
+      </header>`;
+    let i = 0, k = 0;
+    const lista = c.fotos;
+    while (i < lista.length) {
+      let tipo = lista[i].w > lista[i].h ? "rh" : PATRON[k++ % PATRON.length];
+      let n = CUANTAS[tipo];
+      // una foto horizontal no entra en par o trío: se queda sola
+      const grupo = [];
+      for (let j = 0; j < n && i < lista.length; j++) {
+        if (j > 0 && lista[i].w > lista[i].h) break;
+        grupo.push(lista[i++]);
+      }
+      if (grupo.length === 1 && tipo !== "rh") tipo = grupo[0].w > grupo[0].h ? "rh" : (tipo === "r1b" ? "r1b" : "r1a");
+      if (grupo.length === 2 && tipo === "r3") tipo = "r2";
+      const fila = document.createElement("div");
+      fila.className = `fila ${tipo}`;
+      grupo.forEach((f) => {
+        const idx = todas.length, n = todas.filter((x) => x.cap === c).length + 1;
+        todas.push({ ...f, cap: c, n });
+        const fig = document.createElement("figure");
+        fig.className = "foto"; fig.dataset.i = idx;
+        fig.style.cssText = `--ar:${f.w} / ${f.h}`;
+        fig.innerHTML = `<div class="marco"><img loading="lazy" decoding="async" alt="${c.t}, foto ${n} de ${lista.length}"
+          srcset="${src(f, 1)} 800w, ${src(f)} 1800w" sizes="(min-width:900px) 40vw, 50vw" src="${src(f, 1)}"></div>
+          <figcaption class="mono"><span class="n">${c.num}.${dos(n)}</span><span>${c.t}</span></figcaption>
+          <button aria-label="Ver foto ${n} de ${c.t} en grande"></button>`;
+        $("button", fig).addEventListener("click", () => abrir(idx));
+        fila.appendChild(fig);
+      });
+      sec.appendChild(fila);
+    }
+    const sig = CAPS[CAPS.indexOf(c) + 1];
     const fin = document.createElement("div");
     fin.className = "fin-cap mono";
-    fin.innerHTML = `<span class="jp" lang="ja">${sig.kana}</span><span class="flecha">→</span><span>Próxima: ${sig.t}</span>`;
-    track.appendChild(fin);
+    fin.innerHTML = `<span>Fin de ${c.t}</span><span>${sig ? `Sigue: ${sig.num} ${sig.t}` : "Sigue: Líneas"}</span>`;
+    sec.appendChild(fin);
     cont.appendChild(sec);
   });
+  const figs = $$(".foto");
+
+  // Contador de descubiertas
+  const vistas = new Set();
+  $("#c-t").textContent = todas.length;
+  function descubrir(i) {
+    if (vistas.has(i)) return;
+    vistas.add(i);
+    figs[i] && figs[i].classList.add("descubierta");
+    $("#c-n").textContent = dos(vistas.size);
+    $(".cont .barra").style.setProperty("--p", vistas.size / todas.length);
+    const b = $(`#indice [data-i="${i}"]`); b && b.classList.add("ok");
+    window.dispatchEvent(new CustomEvent("chula:descubierta", { detail: i }));
+  }
+  window.CHULA = { todas, figs, descubrir, vistas };
 
   // Contacto
-  const c = window.CHULA_CONTACTO || {};
+  const cc = window.CHULA_CONTACTO || {};
   let h = "";
-  if (c.instagram) h += `<a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${c.instagram}">Instagram</a>`;
-  if (c.whatsapp) h += `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${c.whatsapp}">Escribir por WhatsApp</a>`;
+  if (cc.instagram) h += `<a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${cc.instagram}">Instagram</a>`;
+  if (cc.whatsapp) h += `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${cc.whatsapp}">Escribir por WhatsApp</a>`;
   $("#contacto").innerHTML = h;
 
-  // Neón de entrada y de cierre
-  const intro = $(".intro"), neon = $(".intro .neon");
-  const prender = () => {
-    neon.classList.add("on");
-    setTimeout(() => { neon.classList.add("vivo"); intro.classList.add("listo"); }, reduce ? 0 : 2000);
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(prender, 250));
-  const lema = $(".cierre .lema");
-  new IntersectionObserver((es, o) => es.forEach((x) => {
-    if (x.isIntersecting) { lema.classList.add("on"); o.disconnect(); }
-  }), { threshold: 0.5 }).observe(lema);
-
-  // Aparición en celular
-  const io = new IntersectionObserver((es) => es.forEach((x) => {
-    if (x.isIntersecting) { x.target.classList.add("ve"); io.unobserve(x.target); }
-  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
-  $$(".foto").forEach((f) => io.observe(f));
-
-  // Rollo horizontal (escritorio): la ventana del tren
-  const caps = $$(".cap");
-  const mq = matchMedia("(min-width:900px)");
-  let medidas = [];
-  function medir() {
-    medidas = caps.map((sec) => {
-      const track = $(".track", sec);
-      if (!mq.matches) { sec.style.height = ""; track.style.transform = ""; return null; }
-      const dist = Math.max(0, track.scrollWidth - innerWidth);
-      sec.style.height = `${dist + innerHeight}px`;
-      return { sec, track, dist };
-    });
-    mover();
-  }
-
-  // Línea de metro
-  const via = $("#via");
-  const secs = EST.map((e) => document.getElementById(e.id));
-  EST.forEach((e, i) => {
-    const b = document.createElement("button");
-    b.type = "button"; b.className = "est"; b.dataset.ir = e.id;
-    b.style.cssText = `left:${(i / (EST.length - 1)) * 100}%;--c:${e.c}`;
-    b.innerHTML = `<i></i><span>${e.cod} ${e.t}</span>`;
-    b.setAttribute("aria-label", `Ir a ${e.t}`);
-    via.appendChild(b);
-  });
-  const ests = $$(".metro .est");
-  let actual = -1;
-  function mover() {
-    const y = scrollY, H = innerHeight;
-    medidas.forEach((m) => {
-      if (!m) return;
-      const top = m.sec.offsetTop, alto = m.sec.offsetHeight;
-      const p = Math.min(1, Math.max(0, (y - top) / (alto - H || 1)));
-      m.track.style.transform = `translate3d(${-p * m.dist}px,0,0)`;
-    });
-    // progreso por tramos entre estaciones
-    const tops = secs.map((s) => s.offsetTop);
-    const finDoc = root.scrollHeight - H;
-    let i = 0;
-    while (i < tops.length - 1 && y + H * 0.4 >= tops[i + 1]) i++;
-    const desde = i === 0 ? 0 : tops[i] - H * 0.4;
-    const hasta = i < tops.length - 1 ? tops[i + 1] - H * 0.4 : finDoc;
-    const frac = i === tops.length - 1 ? 1 : Math.min(1, Math.max(0, (y - desde) / (hasta - desde || 1)));
-    const p = ((i + frac) / (EST.length - 1)) * 100;
-    via.style.setProperty("--p", `${p}%`);
-    $(".metro .hecho").style.setProperty("--p", `${p}%`);
-    if (i !== actual) {
-      actual = i;
-      const e = EST[i];
-      root.style.setProperty("--acento", e.c);
-      $("#m-cod").textContent = e.cod;
-      $("#m-nom").textContent = e.t;
-      ests.forEach((b, k) => b.classList.toggle("aqui", k === i));
+  // Entrada: al tocar brotan los símbolos de Chula en color térmico
+  const intro = $(".intro");
+  const STK = ["estrella-0", "estrella-1", "estrellab-0", "estrellab-1", "corazon-0", "corazon-1", "c-0", "c-1", "cb-0", "cb-1"];
+  STK.forEach((s) => { new Image().src = `/assets/stickers/${s}.webp`; });
+  let puestos = 0;
+  function brotar(x, y, n) {
+    const r = intro.getBoundingClientRect();
+    for (let k = 0; k < n; k++) {
+      const im = document.createElement("img");
+      im.className = "sticker"; im.alt = "";
+      im.src = `/assets/stickers/${STK[(Math.random() * STK.length) | 0]}.webp`;
+      const base = Math.min(innerWidth, 900) * (0.14 + Math.random() * 0.16);
+      im.style.width = `${base}px`;
+      const dx = (Math.random() - 0.5) * base * 1.6, dy = (Math.random() - 0.5) * base * 1.6;
+      im.style.setProperty("--x", `${x - r.left + dx - base / 2}px`);
+      im.style.setProperty("--y", `${y - r.top + dy - base / 2}px`);
+      im.style.setProperty("--r", `${(Math.random() - 0.5) * 70}deg`);
+      im.style.setProperty("--s", (0.7 + Math.random() * 0.6).toFixed(2));
+      im.style.animationDelay = `${k * 60}ms`;
+      intro.appendChild(im);
+      puestos++;
     }
+    const sobran = $$(".sticker", intro);
+    if (sobran.length > 70) sobran.slice(0, sobran.length - 70).forEach((e) => e.remove());
+    $("#pista").textContent = puestos > 12 ? "Baja para ver las fotos" : "Sigue tocando";
   }
-  let tick = false;
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; mover(); }); } }, { passive: true });
-  addEventListener("resize", medir);
-  mq.addEventListener("change", medir);
-  addEventListener("load", medir);
-  medir();
-  document.addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-ir]");
-    if (!b) return;
-    const s = document.getElementById(b.dataset.ir);
-    scrollTo({ top: s.id === "inicio" ? 0 : s.offsetTop + (mq.matches && s.classList.contains("cap") ? 2 : -20), behavior: reduce ? "auto" : "smooth" });
+  intro.addEventListener("pointerdown", (e) => brotar(e.clientX, e.clientY, 3));
+
+  // Ver todo
+  const indice = $("#indice");
+  $("#indice-grupos").innerHTML = CAPS.map((c) => `<div class="grupo"><h3><span>${c.num} ${c.t}</span><span class="mono gris">${c.fotos.length} fotos</span></h3><div class="grilla">${
+    todas.map((f, i) => f.cap === c ? `<button type="button" data-i="${i}" aria-label="${c.t} ${f.n}"><img loading="lazy" src="${src(f, 1)}" alt=""></button>` : "").join("")
+  }</div></div>`).join("");
+  function abrirIndice() { indice.classList.add("abierto"); indice.setAttribute("aria-hidden", "false"); root.style.overflow = "hidden"; $(".cerrar-i").focus(); }
+  function cerrarIndice() { indice.classList.remove("abierto"); indice.setAttribute("aria-hidden", "true"); root.style.overflow = ""; }
+  $("#ver-todo").addEventListener("click", abrirIndice);
+  $(".cerrar-i").addEventListener("click", cerrarIndice);
+  indice.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-i]"); if (!b) return;
+    const i = +b.dataset.i;
+    cerrarIndice();
+    figs[i].scrollIntoView({ block: "center" });
+    abrir(i);
   });
-  $(".cab .ico").addEventListener("click", (ev) => { ev.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); });
 
-  // Cursor estrella
-  if (root.classList.contains("raton")) {
-    const cur = $(".cursor");
-    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener("pointermove", (ev) => {
-      mx = ev.clientX; my = ev.clientY;
-      cur.classList.toggle("ver", !!ev.target.closest(".foto"));
-    }, { passive: true });
-    (function loop() {
-      cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
-      cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
-      requestAnimationFrame(loop);
-    })();
-  }
-
-  // Visor con etiqueta
+  // Visor: la foto original, a color
   const visor = $("#visor"), vImg = $(".esc img", visor);
   let pos = 0, previo = null;
   function pintar() {
-    const f = todas[pos], e = f.est;
-    visor.style.setProperty("--acento", e.c);
-    $(".etiqueta", visor).style.setProperty("--e", e.c);
+    const f = todas[pos];
     vImg.classList.add("carga");
     vImg.style.setProperty("--c", f.c);
     const pre = new Image();
     pre.onload = () => { vImg.src = pre.src; vImg.classList.remove("carga"); };
     pre.src = src(f);
-    vImg.alt = f.n ? `${e.t}, foto ${f.n} de ${f.de}` : "Portada de Chula";
-    $(".v-cap", visor).textContent = f.n ? `${e.cod} · ${e.t}` : "C00 · Portada";
-    $(".v-dato", visor).textContent = f.n ? `${e.cod} ${e.t} · Foto ${dos(f.n)}/${dos(f.de)}` : "C00 Portada · Foto 00";
+    vImg.alt = `${f.cap.t}, foto ${f.n} de ${f.cap.fotos.length}`;
+    $(".v-cap", visor).textContent = `${f.cap.num} ${f.cap.t} · ${dos(f.n)}/${dos(f.cap.fotos.length)}`;
     $(".v-tot", visor).textContent = `${pos + 1} de ${todas.length}`;
+    descubrir(pos);
     [pos - 1, pos + 1].forEach((k) => { if (todas[k]) new Image().src = src(todas[k]); });
   }
   function abrir(i) {
@@ -218,24 +156,26 @@
   }
   function cerrar() {
     visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true");
-    root.style.overflow = "";
+    if (!indice.classList.contains("abierto")) root.style.overflow = "";
     previo && previo.focus({ preventScroll: true });
   }
   const paso = (d) => { pos = (pos + d + todas.length) % todas.length; pintar(); };
   $(".v-cerrar", visor).addEventListener("click", cerrar);
   $(".v-ant", visor).addEventListener("click", () => paso(-1));
   $(".v-sig", visor).addEventListener("click", () => paso(1));
-  addEventListener("keydown", (ev) => {
-    if (!visor.classList.contains("abierto")) return;
-    if (ev.key === "Escape") cerrar();
-    if (ev.key === "ArrowRight") paso(1);
-    if (ev.key === "ArrowLeft") paso(-1);
+  addEventListener("keydown", (e) => {
+    if (visor.classList.contains("abierto")) {
+      if (e.key === "Escape") cerrar();
+      if (e.key === "ArrowRight") paso(1);
+      if (e.key === "ArrowLeft") paso(-1);
+    } else if (indice.classList.contains("abierto") && e.key === "Escape") cerrarIndice();
   });
   let x0 = null;
-  visor.addEventListener("touchstart", (ev) => { x0 = ev.touches[0].clientX; }, { passive: true });
-  visor.addEventListener("touchend", (ev) => {
+  visor.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", (e) => {
     if (x0 === null) return;
-    const dx = ev.changedTouches[0].clientX - x0; x0 = null;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) paso(dx < 0 ? 1 : -1);
   });
+  $(".cab .marca").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); });
 })();
