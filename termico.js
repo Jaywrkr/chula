@@ -1,6 +1,6 @@
 // Chula — fotos térmicas en WebGL.
 // Base: la foto en gris con textura de puntos. Donde pasa el mouse o el dedo, aparece la paleta Chula
-// (vino, rojo, coral y crema) y se va enfriando sola. Si no hay WebGL, quedan las fotos normales.
+// (rojo iridiscente: vino, rojo, naranja y brillos celeste y rosado) y se va enfriando sola. Si no hay WebGL, quedan las fotos normales.
 (() => {
   const C = window.CHULA; if (!C) return;
   let pendiente = false;
@@ -19,14 +19,17 @@
     float b2(vec2 a){a=floor(a);return fract(dot(a,vec2(0.5,a.y*0.75)));}
     float bayer(vec2 a){return b2(0.5*a)*0.25+b2(a);}
     vec3 paleta(float t){
-      vec3 c0=vec3(.071,.012,.102),c1=vec3(.29,.039,.239),c2=vec3(.612,.051,.169),c3=vec3(.878,.078,.118),
-           c4=vec3(1.,.231,.184),c5=vec3(1.,.604,.478),c6=vec3(1.,.918,.878);
-      if(t<.2)return mix(c0,c1,t/.2);
-      if(t<.4)return mix(c1,c2,(t-.2)/.2);
-      if(t<.58)return mix(c2,c3,(t-.4)/.18);
-      if(t<.74)return mix(c3,c4,(t-.58)/.16);
-      if(t<.88)return mix(c4,c5,(t-.74)/.14);
-      return mix(c5,c6,(t-.88)/.12);
+      if(t<0.130)return mix(vec3(0.090,0.016,0.125),vec3(0.294,0.039,0.322),clamp((t-0.000)/0.130,0.,1.));
+      if(t<0.250)return mix(vec3(0.294,0.039,0.322),vec3(0.561,0.051,0.204),clamp((t-0.130)/0.120,0.,1.));
+      if(t<0.370)return mix(vec3(0.561,0.051,0.204),vec3(0.839,0.063,0.122),clamp((t-0.250)/0.120,0.,1.));
+      if(t<0.490)return mix(vec3(0.839,0.063,0.122),vec3(1.000,0.122,0.176),clamp((t-0.370)/0.120,0.,1.));
+      if(t<0.600)return mix(vec3(1.000,0.122,0.176),vec3(1.000,0.353,0.227),clamp((t-0.490)/0.110,0.,1.));
+      if(t<0.690)return mix(vec3(1.000,0.353,0.227),vec3(1.000,0.702,0.278),clamp((t-0.600)/0.090,0.,1.));
+      if(t<0.760)return mix(vec3(1.000,0.702,0.278),vec3(1.000,0.902,0.427),clamp((t-0.690)/0.070,0.,1.));
+      if(t<0.830)return mix(vec3(1.000,0.902,0.427),vec3(0.624,0.949,0.659),clamp((t-0.760)/0.070,0.,1.));
+      if(t<0.900)return mix(vec3(0.624,0.949,0.659),vec3(0.435,0.839,1.000),clamp((t-0.830)/0.070,0.,1.));
+      if(t<0.960)return mix(vec3(0.435,0.839,1.000),vec3(1.000,0.702,0.902),clamp((t-0.900)/0.060,0.,1.));
+      return mix(vec3(1.000,0.702,0.902),vec3(1.000,0.957,0.941),clamp((t-0.960)/0.040,0.,1.));
     }
     void main(){
       vec2 celda=floor(gl_FragCoord.xy/uPx);
@@ -38,7 +41,7 @@
       float t=bayer(celda)-0.5;
       float g=floor(l*4.0+0.5+t)/4.0;
       vec3 gris=vec3(mix(.14,.93,clamp(g,0.,1.)));
-      float q=clamp(floor(l*8.0+0.5+t)/8.0,0.,1.);
+      float q=clamp(floor(l*10.0+0.5+t)/10.0,0.,1.);
       vec3 term=paleta(q);
       float h=texture2D(uH,vUv).a;
       float m=max(uFull,smoothstep(.12,.55,h));

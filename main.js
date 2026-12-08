@@ -12,42 +12,74 @@
   const mezclar = (a) => a.map((v) => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
   const PASTEL = ["var(--p1)", "var(--p2)", "var(--p3)", "var(--p4)", "var(--p5)", "var(--p6)"];
 
-  // ── Home: foto térmica que cambia + sellos pastel ──
-  const home = $("#inicio"), capas = $$(".capa", home), sellos = $("#sellos");
-  const fondos = mezclar([0, 1, 2, 3, 4, 5]);
-  let fi = 0, ci = 0;
-  function siguienteFondo() {
-    const im = capas[ci], otra = capas[1 - ci];
-    im.onload = () => { im.classList.add("on"); otra.classList.remove("on"); };
-    im.src = `/assets/home/h${fondos[fi % fondos.length]}.webp`;
-    fi++; ci = 1 - ci;
+  // ── Home: collage térmico iridiscente que cambia en cada visita + sellos blancos + detalles ──
+  const home = $("#inicio"), collage = $("#collage"), sellos = $("#sellos"), detalles = $("#detalles");
+  const PERSONAS = Array.from({ length: 20 }, (_, i) => `/assets/collage/p${dos(i)}.webp`);
+  const FORMAS = ["s-estrella", "s-corazon", "s-c"].map((n) => `/assets/collage/${n}.webp`);
+  let piezas = [];
+  function armarCollage() {
+    collage.innerHTML = ""; piezas = [];
+    const movil = home.clientWidth < 700;
+    const N = movil ? 12 : 15;
+    const lista = mezclar(PERSONAS).slice(0, N - 2).concat(mezclar(FORMAS).slice(0, 2));
+    const orden = mezclar(lista);
+    const W = home.clientWidth, H = home.clientHeight;
+    orden.forEach((url, k) => {
+      const forma = url.includes("/s-");
+      const alto = H * (forma ? 0.26 + Math.random() * 0.16 : (movil ? 0.34 : 0.42) + Math.random() * (movil ? 0.24 : 0.34));
+      const ancho = alto * 0.62;
+      const x = movil ? Math.random() * (W - ancho * 0.4) - ancho * 0.3 : ((k + Math.random() * 0.8) / orden.length) * (W + ancho * 0.6) - ancho * 0.8;
+      const arriba = k % 2 === 1;
+      const y = arriba ? H * (-0.08 + Math.random() * (movil ? 0.42 : 0.3)) : H - alto * (0.55 + Math.random() * 0.5);
+      const d = document.createElement("div");
+      d.className = "pieza";
+      d.style.cssText = `height:${alto}px;left:${x}px;top:${y}px;z-index:${forma ? 5 : (Math.random() * 4) | 0};animation-delay:${200 + k * 70}ms`;
+      d.innerHTML = `<img src="${url}" alt="" draggable="false" style="--r:${((Math.random() - 0.5) * (forma ? 40 : 14)).toFixed(1)}deg">`;
+      collage.appendChild(d);
+      piezas.push({ el: d, prof: 0.3 + Math.random() * 1.2 });
+    });
+    // detallitos de marca
+    const DET = [
+      ["cruz", "+"], ["cruz", "+"], ["cruz", "+"], ["est", "✶"], ["est", "✶"],
+      ["pill", "Self love is the best love"], ["pill r", "No gender clothes"], ["pill b", "Tan especial como tú"],
+      ["cod", "C01 — Calle"], ["cod", "C02 — Azulejo"], ["cod", "C03 — Estudio"], ["", "Nº 2022"], ["", "S · M · L · XL"],
+      ["barra", ""], ["regla", ""], ["circ", "Chula<br>Collab"], ["jp", "美ら"],
+    ];
+    detalles.innerHTML = mezclar(DET).slice(0, movil ? 9 : DET.length).map(([c, t], k) =>
+      `<span class="det ${c}" style="--x:${(4 + Math.random() * 86).toFixed(1)}%;--y:${(6 + Math.random() * 76).toFixed(1)}%;--r:${c.includes("pill") || c === "cod" ? ((Math.random() - 0.5) * 16).toFixed(1) : 0}deg;animation-delay:${900 + k * 60}ms">${t}</span>`).join("");
   }
-  siguienteFondo();
-  if (!reduce) setInterval(siguienteFondo, 6000);
+  armarCollage();
+  let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(armarCollage, 300); });
+  // las piezas se mueven un poco con el mouse (profundidad)
+  if (!toque && !reduce) home.addEventListener("pointermove", (e) => {
+    const r = home.getBoundingClientRect();
+    const mx = (e.clientX - r.left) / r.width - 0.5, my = (e.clientY - r.top) / r.height - 0.5;
+    piezas.forEach((p) => { p.el.style.transform = `translate(${(-mx * 22 * p.prof).toFixed(1)}px,${(-my * 14 * p.prof).toFixed(1)}px)`; });
+  });
 
   const SELLOS = [
-    { m: "/assets/brand/icono.svg", ar: 1, t: [60, 130] },
-    { m: "/assets/brand/icono.svg", ar: 1, t: [40, 90] },
-    { m: "/assets/brand/chula.svg", ar: 4.6, t: [150, 300] },
-    { m: "/assets/brand/estrella.svg", ar: 1, t: [50, 120] },
-    { m: "/assets/brand/corazon.svg", ar: 0.73, t: [60, 120] },
-    { m: "/assets/brand/colab-tigres.png", ar: 1.15, t: [150, 260] },
-    { m: "/assets/brand/script-chula.png", ar: 2.5, t: [150, 280] },
+    { m: "/assets/brand/icono.svg", ar: 1, t: [50, 120] },
+    { m: "/assets/brand/icono.svg", ar: 1, t: [30, 70] },
+    { m: "/assets/brand/chula.svg", ar: 4.6, t: [140, 280] },
+    { m: "/assets/brand/estrella.svg", ar: 1, t: [40, 110] },
+    { m: "/assets/brand/estrella.svg", ar: 1, t: [20, 50] },
+    { m: "/assets/brand/corazon.svg", ar: 0.73, t: [50, 110] },
+    { m: "/assets/brand/colab-tigres.png", ar: 1.15, t: [140, 240] },
+    { m: "/assets/brand/script-chula.png", ar: 2.5, t: [140, 260] },
   ];
   let puestos = 0, ultimo = null;
   function sellar(x, y) {
     const s = azar(SELLOS);
-    const ancho = s.t[0] + Math.random() * (s.t[1] - s.t[0]);
-    const escala = Math.min(1, home.clientWidth / 900) * 0.85 + 0.15;
-    const w = ancho * escala, h = w / s.ar;
+    const escala = Math.min(1, home.clientWidth / 900) * 0.8 + 0.2;
+    const w = (s.t[0] + Math.random() * (s.t[1] - s.t[0])) * escala, h = w / s.ar;
     const el = document.createElement("span");
     el.className = "sello";
-    el.style.cssText = `width:${w}px;height:${h}px;--mask:url(${s.m});--c:${azar(PASTEL)};--x:${x - w / 2}px;--y:${y - h / 2}px;--r:${((Math.random() - 0.5) * 50).toFixed(1)}deg`;
+    el.style.cssText = `width:${w}px;height:${h}px;--mask:url(${s.m});--x:${x - w / 2}px;--y:${y - h / 2}px;--r:${((Math.random() - 0.5) * 50).toFixed(1)}deg`;
     sellos.appendChild(el);
     puestos++;
     const todos = sellos.children;
-    if (todos.length > 70) { const v = todos[0]; v.classList.add("sale"); setTimeout(() => v.remove(), 800); }
-    $("#pista").textContent = puestos > 20 ? "Baja para ver las sesiones ↓" : (toque ? "Desliza el dedo · deja tu sello" : "Pasa el mouse · deja tu sello");
+    if (todos.length > 80) { const v = todos[0]; v.classList.add("sale"); setTimeout(() => v.remove(), 800); }
+    $("#pista").textContent = puestos > 24 ? "Baja para ver las sesiones ↓" : (toque ? "Desliza el dedo · deja tu sello" : "Pasa el mouse · deja tu sello");
   }
   function mover(cx, cy, paso) {
     const r = home.getBoundingClientRect();
@@ -55,17 +87,10 @@
     if (x < 0 || y < 0 || x > r.width || y > r.height) return;
     if (!ultimo || Math.hypot(x - ultimo[0], y - ultimo[1]) > paso) { sellar(x, y); ultimo = [x, y]; }
   }
-  home.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") mover(e.clientX, e.clientY, 70); });
+  home.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") mover(e.clientX, e.clientY, 65); });
   home.addEventListener("pointerdown", (e) => { const r = home.getBoundingClientRect(); sellar(e.clientX - r.left, e.clientY - r.top); ultimo = null; });
   home.addEventListener("touchmove", (e) => { const t = e.touches[0]; mover(t.clientX, t.clientY, 55); }, { passive: true });
   home.addEventListener("pointerleave", () => { ultimo = null; });
-  // demostración: unos sellos solos al entrar
-  if (!reduce) {
-    const r0 = () => home.getBoundingClientRect();
-    [0, 1, 2, 3, 4].forEach((k) => setTimeout(() => {
-      const r = r0(); sellar(r.width * (0.25 + k * 0.12), r.height * (0.55 - Math.sin(k) * 0.18));
-    }, 700 + k * 220));
-  }
   $("#pista").textContent = toque ? "Desliza el dedo · deja tu sello" : "Pasa el mouse · deja tu sello";
 
   // ── Sesiones en tiras + interludios ──
