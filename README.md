@@ -13,9 +13,10 @@ Web tipo galería de colecciones (no tienda) de **Chula Streetwear**, la marca d
 - `obturador.js` — la portada de la ráfaga de fotos: pantalla de carga que cuenta los cuadros y se abre como cortina de cámara (solo al llegar de afuera), mouse, dedo o inclinación del teléfono. Usa las fotos medianas para la ráfaga y cambia a la grande cuando la foto se queda quieta.
 - Cursor propio con etiquetas (Dispara, Ver, Entrar, Siguiente) y sonido del obturador opcional (botón Sonido; apagado por defecto, se recuerda en el navegador), en `app.js`.
 - El CSS va dentro de cada página al generarla; el logo va una sola vez por página como símbolo.
+- Pie rojo con cinta de frases, enlaces a las colecciones, "Volver arriba" y sellos que quedan al pasar el mouse (o tocar en el celular).
 - `styles.css` — diseño. `assets/fonts/` — fuentes alojadas en el sitio.
 - `assets/img/` — fotos WebP por ancho real: `nombre-s.webp` (900 px), `nombre.webp` (1600 px) y `nombre-xl.webp` (2400 px, para fotos a pantalla completa y el visor).
-- `assets/arte/` — ilustraciones de la marca sacadas del Drive (tigres, corazón con serpiente, tigre trepando, chula en cursiva, "self love" en líneas, insignias C/estrella/corazón, corazón sagrado, logos de la collab) como máscaras para teñir en rojo, rosa o blanco; y las piezas Glam cromadas (logo y estrella) a color.
+- `assets/arte/` — ilustraciones de la marca sacadas del Drive (tigres, corazón con serpiente, tigre trepando, chula en cursiva, "self love" en líneas, insignias C/estrella/corazón, corazón sagrado, logos de la collab) como máscaras para teñir en rojo, rosa o blanco.
 - `assets/brand/` — logo, ícono, estrella, corazón y dibujos de Chula Collab.
 - `tools/version.mjs` — pone el hash del commit en el pie de cada página durante el build de Vercel.
 

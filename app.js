@@ -85,7 +85,7 @@
       for (const [sel, txt] of ETQ) if (t.closest && t.closest(sel)) { etq = txt; break; }
       cur.classList.toggle("txt", !!etq);
       cur.classList.toggle("link", !etq && !!(t.closest && t.closest("a, button")));
-      cur.classList.toggle("osc", !!(t.closest && t.closest(".obt-pin, .panel, .collab, .cortina")));
+      cur.classList.toggle("osc", !!(t.closest && t.closest(".obt-pin, .panel, .collab, .cortina, .pie")));
       if (etq) $(".cur-t", cur).textContent = etq;
     }, { passive: true });
     document.addEventListener("pointerleave", () => cur.classList.remove("ve"));
@@ -133,7 +133,7 @@
   requestAnimationFrame(() => setTimeout(() => $$(".ch").forEach((e) => e.classList.add("ve")), 80));
 
   // ── Movimiento ligado al scroll: elementos de marca (parallax) y fotos que crecen
-  const els = $$(".el"), crece = $$("[data-crece]"), barra = $("#barra"), sellos = $$(".sello");
+  const els = $$(".el"), crece = $$("[data-crece]"), barra = $("#barra"), sellos = $$(".sello"), piezas = $$(".pz").map((e) => ((e._v = parseFloat(getComputedStyle(e).getPropertyValue("--v")) || 0), e));
   let ultimoY = scrollY;
   function alBajar() {
     const H = innerHeight;
@@ -143,6 +143,12 @@
         if (r.bottom < -H || r.top > H * 2) return;
         const d = r.top + r.height / 2 - H / 2;
         e.style.transform = `translate3d(0,${(d * +e.dataset.v).toFixed(1)}px,0) rotate(${(d * +e.dataset.v * 0.02).toFixed(2)}deg)`;
+      });
+      piezas.forEach((e) => {
+        const r = e.parentElement.getBoundingClientRect();
+        if (r.bottom < -H || r.top > H * 2) return;
+        const d = r.top + r.height / 2 - H / 2;
+        e.style.setProperty("--y", (d * e._v).toFixed(1));
       });
       sellos.forEach((e) => {
         const r = e.getBoundingClientRect();
@@ -217,6 +223,30 @@
   if (cc.instagram) h += `<a class="btn" target="_blank" rel="noopener" href="https://instagram.com/${cc.instagram}">Instagram</a>`;
   if (cc.whatsapp) h += `<a class="btn linea" target="_blank" rel="noopener" href="https://wa.me/${cc.whatsapp}">Escribir por WhatsApp</a>`;
   $("#acc").innerHTML = h;
+  if (!h) $("#pie-contacto").hidden = true;
+
+  // ── Pie: volver arriba y sellos que quedan al pasar el mouse (o tocar)
+  $("#arriba").addEventListener("click", () => { if (lenis) lenis.scrollTo(0, { duration: 2 }); else scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
+  const capa = $("#pie-sellos"), pie = $(".pie");
+  const PZS = [["insignia-c", 0.92], ["insignia-estrella", 1], ["insignia-corazon", 0.789], ["estrella-s", 1], ["corazon-sagrado", 0.729], ["c", 0.884]];
+  let px0 = null, py0 = null, k = 0;
+  function sellar(x, y) {
+    const r = pie.getBoundingClientRect();
+    const [n, ar] = PZS[k++ % PZS.length];
+    const i = document.createElement("i");
+    i.style.cssText = `left:${x - r.left}px;top:${y - r.top}px;--mask:url(/assets/arte/${n}.webp);--ar:${ar};--w:${50 + Math.random() * 60}px;--r:${(Math.random() * 50 - 25).toFixed(0)}deg`;
+    capa.append(i);
+    setTimeout(() => i.remove(), 1900);
+    while (capa.children.length > 16) capa.firstChild.remove();
+    SON.clic();
+  }
+  if (!reduce) {
+    pie.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      if (px0 === null || Math.hypot(e.clientX - px0, e.clientY - py0) > 110) { sellar(e.clientX, e.clientY); px0 = e.clientX; py0 = e.clientY; }
+    });
+    pie.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && !e.target.closest("a,button")) sellar(e.clientX, e.clientY); });
+  }
 
   // ── Ver todo (cuadrícula de todas las fotos)
   const indice = $("#indice");
