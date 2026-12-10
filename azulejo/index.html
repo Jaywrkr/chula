@@ -113,7 +113,6 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 
 /* Collab */
 .collab{position:relative;background:var(--rojo);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:center;padding:10vh var(--m);overflow:hidden}
-.collab .arte{width:100%;max-width:560px;aspect-ratio:1.15;background:#fff;-webkit-mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;justify-self:center}
 .collab .just{color:#fff}
 .collab h2{font-size:clamp(34px,4.4vw,70px);font-weight:500;line-height:.95;text-transform:uppercase;margin-bottom:28px}
 .collab h2 em{font-family:var(--serif);text-transform:none;font-weight:400}
@@ -161,7 +160,6 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
   .panel{margin-bottom:7vh;padding:9vh var(--m)}
   .panel .f{width:62vw}
   .collab{grid-template-columns:1fr;padding:9vh var(--m)}
-  .collab .arte{max-width:320px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.el{opacity:1;scale:1}}
 
@@ -230,8 +228,6 @@ html.lenis,html.lenis body{height:auto}
 .panel>*{z-index:1}
 .js .pie .gigante svg{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease)}
 .js .pie .gigante.ve svg{clip-path:inset(0)}
-.js .collab .arte{opacity:0;scale:.85;rotate:-6deg;transition:opacity 1s,scale 1.6s var(--ease),rotate 1.6s var(--ease)}
-.js .collab .arte.ve{opacity:1;scale:1;rotate:0deg}
 
 /* Barra que se esconde al bajar */
 .barra{transition:transform .5s var(--ease),background .3s,border-color .3s;view-transition-name:barra}
@@ -300,7 +296,7 @@ html.lenis,html.lenis body{height:auto}
 }
 @media (prefers-reduced-motion:reduce){
   .js [data-split] .w>span,.js .just b i,.js .ch-t .l{transform:none;opacity:1}
-  .js .f .m,.js .pie .gigante svg{clip-path:none}.js .panel::before{transform:none}.js .f .m img{scale:1}.js .f figcaption,.js .collab .arte{opacity:1;scale:1;rotate:0deg}
+  .js .f .m,.js .pie .gigante svg{clip-path:none}.js .panel::before{transform:none}.js .f .m img{scale:1}.js .f figcaption{}
   .cap,.sig{--p:1!important}
   ::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}
 }
@@ -347,6 +343,64 @@ html.lenis,html.lenis body{height:auto}
 .cur.osc .cur-t{color:var(--rojo)}
 @media (max-width:899px){.sonido .sn-t{display:none}.sonido{padding:0 6px;margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.sonido.on .ond i{animation:none;height:8px}}
+
+
+/* ══ v0.10 — ilustraciones de la marca por todo el sitio ══ */
+.sello,.arte,.cap-arte,.panel-arte,.lineas,.frase-arte,.obt-sello,.tb:not(img){display:block;aspect-ratio:var(--ar);background:var(--c,var(--rojo));-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat}
+.sello{position:absolute;z-index:3;width:var(--w);rotate:var(--r);pointer-events:none;will-change:transform}
+.js .sello{scale:0;transition:scale .9s cubic-bezier(.3,1.6,.5,1) .5s}
+.js .ve .sello,.js .ve.sello,.js .ch.ve .sello,.js .cap.ve .sello{scale:1}
+.f .m+.sello{filter:drop-shadow(0 6px 14px rgba(40,0,0,.18))}
+.glam-e{display:block;position:relative;z-index:2;width:clamp(110px,12vw,200px);pointer-events:none;animation:brillo 14s linear infinite}
+@keyframes brillo{to{rotate:360deg}}
+.ch-foto{z-index:1}.ch-txt{position:relative;z-index:1}
+.panel-arte{position:absolute;left:50%;top:50%;width:min(64vw,900px);max-height:92%;transform:translate(-50%,-50%);z-index:0!important}
+.panel-arte{aspect-ratio:var(--ar);height:auto}
+.lineas{position:absolute;left:0;top:6%;width:clamp(90px,10vw,150px);z-index:1}
+.c > .f{z-index:1}
+.frase-b{position:relative;margin:6vh 0 12vh}
+.frase-b .frase{position:relative;z-index:1;margin:0 0 0 calc(100% / 12)}
+.frase-arte{position:absolute;right:0;top:50%;width:min(60vw,900px);transform:translateY(-50%) rotate(-6deg)}
+.obt-sello{position:absolute;right:var(--m);bottom:calc(17vw + 64px);width:clamp(64px,6vw,96px);animation:brillo 22s linear infinite;pointer-events:none;opacity:.95}
+.cap-arte{position:absolute;right:3%;bottom:-6%;width:var(--w);z-index:2;pointer-events:none;translate:calc((1 - var(--p)) * 6vw) 0;opacity:calc(var(--p) * 1.6 - .4)}
+.cap:nth-child(even) .cap-arte{right:auto;left:3%;translate:calc((1 - var(--p)) * -6vw) 0}
+.cap .sello{opacity:calc(var(--p) * 2 - 1)}
+
+/* Collab: tablero con las piezas de Juan Joloja */
+.collab{grid-template-columns:1.25fr 1fr}
+.tablero{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:auto;gap:clamp(12px,2vw,28px);align-items:center}
+.tb-carta{grid-column:1/span 2;grid-row:1/span 3}
+.tb-tigres{grid-column:3/span 4;grid-row:1/span 2}
+.tb-serp{grid-column:3/span 2;grid-row:3}
+.tb-globo{grid-column:5/span 2;grid-row:3}
+.tb-lineas{grid-column:1/span 1;grid-row:4;width:100%}
+.tb-tchula{grid-column:2/span 3;grid-row:4}
+img.tb-glam{grid-column:5/span 2;grid-row:4;width:100%;animation:brillo 18s linear infinite}
+.js .tablero .tb{opacity:0;translate:0 30px;transition:opacity .9s,translate 1.2s var(--ease)}
+.js .tablero.ve .tb{opacity:1;translate:0 0}
+.tablero .tb:nth-child(2){transition-delay:.1s}.tablero .tb:nth-child(3){transition-delay:.2s}.tablero .tb:nth-child(4){transition-delay:.3s}.tablero .tb:nth-child(5){transition-delay:.4s}.tablero .tb:nth-child(6){transition-delay:.5s}.tablero .tb:nth-child(7){transition-delay:.6s}
+
+/* Pie */
+.pie-a{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;margin-bottom:6vh}
+.pie-a .lema{margin-bottom:0}
+.sellos-pie{display:flex;gap:clamp(10px,2vw,28px);flex-shrink:0}
+.sellos-pie .sello{position:relative;width:clamp(56px,7vw,110px)}
+.pie-glam{display:block;width:min(46vw,560px);margin:0 0 4vh auto}
+
+@media (max-width:899px){
+  .collab{grid-template-columns:1fr}
+  .pie-a{flex-direction:column;align-items:flex-start}
+  .lineas{width:64px;top:-4%}
+  .frase-arte{width:90vw}
+  .obt-sello{bottom:calc(19vw + 58px)}
+  .glam-e{width:96px}
+  .panel-arte{width:120vw}
+  .ch .sello{display:none}
+}
+@media (prefers-reduced-motion:reduce){.js .sello{scale:1}.js .tablero .tb{opacity:1;translate:0 0}.glam-e,.obt-sello,img.tb-glam{animation:none}}
+.intro > p,.colecciones > h2,.colecciones > ul{position:relative;z-index:1}
+@media (max-width:899px){.cap .sello{right:auto;left:4%}}
+.intro{position:relative}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -364,9 +418,12 @@ html.lenis,html.lenis body{height:auto}
     <p class="ch-dat mono"><span>02 — Colección</span><span>Julio 2023 · 10 fotos</span></p>
     <h1 id="t-ch" class="ch-t disp" aria-label="Azulejo"><span aria-hidden="true"><span class="l" style="--i:0">A</span><span class="l" style="--i:1">z</span><span class="l" style="--i:2">u</span><span class="l" style="--i:3">l</span><span class="l" style="--i:4">e</span><span class="l" style="--i:5">j</span><span class="l" style="--i:6">o</span></span></h1>
     <figure class="ch-foto" style="view-transition-name:foto-azulejo;background:#87878c;--ar:3444 / 5166">
-      <img alt="Azulejo, foto de portada" srcset="/assets/img/azulejo-03-s.webp 800w, /assets/img/azulejo-03.webp 1800w" sizes="(min-width:900px) 64vw, 100vw" src="/assets/img/azulejo-03.webp" fetchpriority="high">
+      <img alt="Azulejo, foto de portada" srcset="/assets/img/azulejo-03-s.webp 900w, /assets/img/azulejo-03.webp 1600w, /assets/img/azulejo-03-xl.webp 2400w" sizes="(min-width:900px) 64vw, 100vw" src="/assets/img/azulejo-03.webp" fetchpriority="high">
       <button type="button" data-abrir="22" aria-label="Ver la portada en grande"></button>
     </figure>
+    <span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:var(--rojo);--w:clamp(90px,11vw,170px);--r:-12deg;grid-column:5;grid-row:3;align-self:end;justify-self:start;position:relative;margin:0 0 6vh -6vw"></span>
+    <img class="glam-e" src="/assets/arte/glam-estrella.webp" alt="" aria-hidden="true" loading="lazy" style="grid-column:-3/-1;grid-row:3;align-self:start;justify-self:end;margin:-5vh -2vw 0 0">
+    <div class="fondo" aria-hidden="true"><span class="el" data-v="0.12" style="--mask:url(/assets/arte/chula-script.webp);--ar:2.552;--x:34%;--y:2%;--w:44vw;--c:var(--rosa)"></span></div>
     <div class="ch-txt">
       <p class="just" data-rev><span><b>Una</b><b>pared</b><b>de</b><b>azulejos</b></span><span><b>dibujados</b><b>a</b><b>mano</b><b>y</b></span><span><b>prendas</b><b>del</b><b>mismo</b><b>dibujo.</b></span></p>
       <p class="just it" data-rev><span><b>Colección</b><b>Azulejo</b></span><span><b>Fotografía:</b><b>Omar</b><b>Hidalgo</b></span></p>
@@ -374,28 +431,32 @@ html.lenis,html.lenis body{height:auto}
   </section>
 
   <section class="gal" aria-label="Fotos de Azulejo">
-    <div class="bloque fila a"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.18" style="--mask:url(/assets/brand/corazon.svg);--ar:0.73;--x:62%;--y:6%;--w:30vw;"></span></div><figure class="f" data-rev style="--ar:3852 / 5200"><div class="m" style="background:#aaa6a9"><img loading="lazy" decoding="async" alt="Azulejo, foto 6" srcset="/assets/img/azulejo-06-s.webp 800w, /assets/img/azulejo-06.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-06-s.webp"></div><figcaption class="mono"><span>02.06</span><span>Azulejo</span></figcaption><button type="button" data-abrir="25" aria-label="Ver Azulejo 6 en grande"></button></figure><div class="lado"><figure class="f" data-rev style="--ar:3761 / 5634"><div class="m" style="background:#848387"><img loading="lazy" decoding="async" alt="Azulejo, foto 4" srcset="/assets/img/azulejo-04-s.webp 800w, /assets/img/azulejo-04.webp 1800w" sizes="(min-width:900px) 33vw, 80vw" src="/assets/img/azulejo-04-s.webp"></div><span class="sobre svg " aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.04</span><span>Azulejo</span></figcaption><button type="button" data-abrir="23" aria-label="Ver Azulejo 4 en grande"></button></figure><p class="just it" data-rev><span><b>Colección</b><b>Azulejo</b></span><span><b>Julio 2023</b></span></p></div></div>
-    <div class="bloque panel" data-rev><span class="pm svg" aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><figure class="f" data-rev style="--ar:5079 / 3386"><div class="m" style="background:#807c7d"><img loading="lazy" decoding="async" alt="Azulejo, foto 8" srcset="/assets/img/azulejo-08-s.webp 800w, /assets/img/azulejo-08.webp 1800w" sizes="(min-width:900px) 30vw, 62vw" src="/assets/img/azulejo-08-s.webp"></div><figcaption class="mono"><span>02.08</span><span>Azulejo</span></figcaption><button type="button" data-abrir="27" aria-label="Ver Azulejo 8 en grande"></button></figure><span class="pt mono">02 — Azulejo<br>Self love is the best love</span></div>
-    <div class="bloque fila b"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.24" style="--mask:url(/assets/brand/estrella.svg);--ar:1;--x:56%;--y:40%;--w:14vw;"></span></div><figure class="f" data-rev style="--ar:3532 / 5298"><div class="m" style="background:#7e797d"><img loading="lazy" decoding="async" alt="Azulejo, foto 1" srcset="/assets/img/azulejo-01-s.webp 800w, /assets/img/azulejo-01.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-01-s.webp"></div><figcaption class="mono"><span>02.01</span><span>Azulejo</span></figcaption><button type="button" data-abrir="20" aria-label="Ver Azulejo 1 en grande"></button></figure><figure class="f" data-rev style="--ar:3841 / 5186"><div class="m" style="background:#888788"><img loading="lazy" decoding="async" alt="Azulejo, foto 5" srcset="/assets/img/azulejo-05-s.webp 800w, /assets/img/azulejo-05.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-05-s.webp"></div><span class="sobre svg bl" aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.05</span><span>Azulejo</span></figcaption><button type="button" data-abrir="24" aria-label="Ver Azulejo 5 en grande"></button></figure></div>
-    <div class="bloque fila c"><div class="fondo" aria-hidden="true"><span class="el" data-v="-0.2" style="--mask:url(/assets/brand/icono.svg);--ar:1;--x:4%;--y:8%;--w:14vw;"></span></div><figure class="f" data-rev style="--ar:5588 / 3725"><div class="m" style="background:#4b4849"><img loading="lazy" decoding="async" alt="Azulejo, foto 10" srcset="/assets/img/azulejo-10-s.webp 800w, /assets/img/azulejo-10.webp 1800w" sizes="(min-width:900px) 66vw, 100vw" src="/assets/img/azulejo-10-s.webp"></div><figcaption class="mono"><span>02.10</span><span>Azulejo</span></figcaption><button type="button" data-abrir="29" aria-label="Ver Azulejo 10 en grande"></button></figure></div>
-    <p class="frase disp" data-split>Ropa de calle con un lado que <em>brilla.</em></p>
-    <div class="bloque fila d"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.18" style="--mask:url(/assets/brand/corazon.svg);--ar:0.73;--x:62%;--y:6%;--w:30vw;"></span></div><figure class="f" data-rev style="--ar:4016 / 6016"><div class="m" style="background:#8e8c8f"><img loading="lazy" decoding="async" alt="Azulejo, foto 2" srcset="/assets/img/azulejo-02-s.webp 800w, /assets/img/azulejo-02.webp 1800w" sizes="(min-width:900px) 33vw, 50vw" src="/assets/img/azulejo-02-s.webp"></div><figcaption class="mono"><span>02.02</span><span>Azulejo</span></figcaption><button type="button" data-abrir="21" aria-label="Ver Azulejo 2 en grande"></button></figure><figure class="f" data-rev style="--ar:3611 / 5409"><div class="m" style="background:#939499"><img loading="lazy" decoding="async" alt="Azulejo, foto 7" srcset="/assets/img/azulejo-07-s.webp 800w, /assets/img/azulejo-07.webp 1800w" sizes="(min-width:900px) 33vw, 50vw" src="/assets/img/azulejo-07-s.webp"></div><span class="sobre svg " aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.07</span><span>Azulejo</span></figcaption><button type="button" data-abrir="26" aria-label="Ver Azulejo 7 en grande"></button></figure></div>
-    <div class="bloque fila c"><div class="fondo" aria-hidden="true"><span class="el" data-v="-0.14" style="--mask:url(/assets/brand/chula.svg);--ar:4.6;--x:-6%;--y:30%;--w:62vw;--c:var(--rosa)"></span></div><figure class="f" data-rev style="--ar:4016 / 6016"><div class="m" style="background:#615c61"><img loading="lazy" decoding="async" alt="Azulejo, foto 9" srcset="/assets/img/azulejo-09-s.webp 800w, /assets/img/azulejo-09.webp 1800w" sizes="(min-width:900px) 66vw, 100vw" src="/assets/img/azulejo-09-s.webp"></div><figcaption class="mono"><span>02.09</span><span>Azulejo</span></figcaption><button type="button" data-abrir="28" aria-label="Ver Azulejo 9 en grande"></button></figure></div>
+    <div class="bloque fila a"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.16" style="--mask:url(/assets/arte/corazon-carta.webp);--ar:0.493;--x:58%;--y:2%;--w:24vw;--c:var(--rojo)"></span><span class="el" data-v="-0.3" style="--mask:url(/assets/arte/chula-script.webp);--ar:2.552;--x:-3%;--y:62%;--w:calc(50vw * .55);--c:var(--rojo)"></span></div><figure class="f" data-rev style="--ar:3852 / 5200"><div class="m" style="background:#aaa6a9"><img loading="lazy" decoding="async" alt="Azulejo, foto 6" srcset="/assets/img/azulejo-06-s.webp 900w, /assets/img/azulejo-06.webp 1600w, /assets/img/azulejo-06-xl.webp 2400w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-06-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:#fff;--w:22%;--r:8deg;left:-7%;bottom:9%"></span><figcaption class="mono"><span>02.06</span><span>Azulejo</span></figcaption><button type="button" data-abrir="25" aria-label="Ver Azulejo 6 en grande"></button></figure><div class="lado"><figure class="f" data-rev style="--ar:3761 / 5634"><div class="m" style="background:#848387"><img loading="lazy" decoding="async" alt="Azulejo, foto 4" srcset="/assets/img/azulejo-04-s.webp 900w, /assets/img/azulejo-04.webp 1600w, /assets/img/azulejo-04-xl.webp 2400w" sizes="(min-width:900px) 33vw, 80vw" src="/assets/img/azulejo-04-s.webp"></div><span class="sobre svg " aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.04</span><span>Azulejo</span></figcaption><button type="button" data-abrir="23" aria-label="Ver Azulejo 4 en grande"></button></figure><p class="just it" data-rev><span><b>Colección</b><b>Azulejo</b></span><span><b>Julio 2023</b></span></p></div></div>
+    <div class="bloque panel" data-rev><span class="panel-arte" aria-hidden="true" style="--mask:url(/assets/arte/corazon-sagrado.webp);--ar:0.729;--c:var(--rojo2);"></span><span class="pm svg" aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><figure class="f" data-rev style="--ar:5079 / 3386"><div class="m" style="background:#807c7d"><img loading="lazy" decoding="async" alt="Azulejo, foto 8" srcset="/assets/img/azulejo-08-s.webp 900w, /assets/img/azulejo-08.webp 1600w, /assets/img/azulejo-08-xl.webp 2400w" sizes="(min-width:900px) 30vw, 62vw" src="/assets/img/azulejo-08-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:#fff;--w:30%;--r:6deg;right:-12%;bottom:12%"></span><figcaption class="mono"><span>02.08</span><span>Azulejo</span></figcaption><button type="button" data-abrir="27" aria-label="Ver Azulejo 8 en grande"></button></figure><span class="pt mono">02 — Azulejo<br>Self love is the best love</span></div>
+    <div class="bloque fila b"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.22" style="--mask:url(/assets/arte/chula-serpiente.webp);--ar:2.22;--x:54%;--y:34%;--w:36vw;--c:var(--rosa)"></span><span class="el" data-v="-0.28" style="--mask:url(/assets/arte/c.webp);--ar:0.884;--x:6%;--y:-4%;--w:calc(14vw * .55);--c:var(--rojo)"></span></div><figure class="f" data-rev style="--ar:3532 / 5298"><div class="m" style="background:#7e797d"><img loading="lazy" decoding="async" alt="Azulejo, foto 1" srcset="/assets/img/azulejo-01-s.webp 900w, /assets/img/azulejo-01.webp 1600w, /assets/img/azulejo-01-xl.webp 2400w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-01-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/chula-serpiente-2.webp);--ar:1.997;--c:var(--rojo);--w:34%;--r:-4deg;right:-7%;top:-5%"></span><figcaption class="mono"><span>02.01</span><span>Azulejo</span></figcaption><button type="button" data-abrir="20" aria-label="Ver Azulejo 1 en grande"></button></figure><figure class="f" data-rev style="--ar:3841 / 5186"><div class="m" style="background:#888788"><img loading="lazy" decoding="async" alt="Azulejo, foto 5" srcset="/assets/img/azulejo-05-s.webp 900w, /assets/img/azulejo-05.webp 1600w, /assets/img/azulejo-05-xl.webp 2400w" sizes="(min-width:900px) 50vw, 100vw" src="/assets/img/azulejo-05-s.webp"></div><span class="sobre svg bl" aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.05</span><span>Azulejo</span></figcaption><button type="button" data-abrir="24" aria-label="Ver Azulejo 5 en grande"></button></figure></div>
+    <div class="bloque fila c"><div class="fondo" aria-hidden="true"><span class="el" data-v="-0.18" style="--mask:url(/assets/arte/corazon-carta.webp);--ar:0.493;--x:-4%;--y:4%;--w:24vw;--c:var(--rojo)"></span><span class="el" data-v="0.3" style="--mask:url(/assets/arte/chula-script.webp);--ar:2.552;--x:80%;--y:70%;--w:calc(50vw * .55);--c:var(--rojo)"></span></div><span class="lineas" aria-hidden="true" style="--mask:url(/assets/arte/selflove-lineas.webp);--ar:0.51;--c:var(--rojo);"></span><figure class="f" data-rev style="--ar:5588 / 3725"><div class="m" style="background:#4b4849"><img loading="lazy" decoding="async" alt="Azulejo, foto 10" srcset="/assets/img/azulejo-10-s.webp 900w, /assets/img/azulejo-10.webp 1600w, /assets/img/azulejo-10-xl.webp 2400w" sizes="(min-width:900px) 66vw, 100vw" src="/assets/img/azulejo-10-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:#fff;--w:22%;--r:12deg;right:-7%;top:-5%"></span><figcaption class="mono"><span>02.10</span><span>Azulejo</span></figcaption><button type="button" data-abrir="29" aria-label="Ver Azulejo 10 en grande"></button></figure></div>
+    <div class="frase-b"><span class="frase-arte" aria-hidden="true" style="--mask:url(/assets/arte/chula-script.webp);--ar:2.552;--c:var(--rosa);"></span><p class="frase disp" data-split>Ropa de calle con un lado que <em>brilla.</em></p></div>
+    <div class="bloque fila d"><div class="fondo" aria-hidden="true"><span class="el" data-v="0.16" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--x:58%;--y:2%;--w:22vw;--c:var(--rosa)"></span><span class="el" data-v="-0.3" style="--mask:url(/assets/arte/tigre-chula.webp);--ar:1.267;--x:-3%;--y:62%;--w:calc(40vw * .55);--c:var(--rojo)"></span></div><figure class="f" data-rev style="--ar:4016 / 6016"><div class="m" style="background:#8e8c8f"><img loading="lazy" decoding="async" alt="Azulejo, foto 2" srcset="/assets/img/azulejo-02-s.webp 900w, /assets/img/azulejo-02.webp 1600w, /assets/img/azulejo-02-xl.webp 2400w" sizes="(min-width:900px) 33vw, 50vw" src="/assets/img/azulejo-02-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-c.webp);--ar:0.92;--c:var(--rojo);--w:22%;--r:-10deg;left:-7%;bottom:9%"></span><figcaption class="mono"><span>02.02</span><span>Azulejo</span></figcaption><button type="button" data-abrir="21" aria-label="Ver Azulejo 2 en grande"></button></figure><figure class="f" data-rev style="--ar:3611 / 5409"><div class="m" style="background:#939499"><img loading="lazy" decoding="async" alt="Azulejo, foto 7" srcset="/assets/img/azulejo-07-s.webp 900w, /assets/img/azulejo-07.webp 1600w, /assets/img/azulejo-07-xl.webp 2400w" sizes="(min-width:900px) 33vw, 50vw" src="/assets/img/azulejo-07-s.webp"></div><span class="sobre svg " aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></span><span class="lin" aria-hidden="true"><i></i><i></i><i style="width:70%"></i></span><figcaption class="mono"><span>02.07</span><span>Azulejo</span></figcaption><button type="button" data-abrir="26" aria-label="Ver Azulejo 7 en grande"></button></figure></div>
+    <div class="bloque fila c"><div class="fondo" aria-hidden="true"><span class="el" data-v="-0.12" style="--mask:url(/assets/arte/chula-serpiente.webp);--ar:2.22;--x:-8%;--y:24%;--w:36vw;--c:var(--rosa)"></span><span class="el" data-v="0.32" style="--mask:url(/assets/arte/c.webp);--ar:0.884;--x:84%;--y:4%;--w:calc(14vw * .55);--c:var(--rojo)"></span></div><span class="lineas" aria-hidden="true" style="--mask:url(/assets/arte/selflove-lineas.webp);--ar:0.51;--c:var(--rojo);"></span><figure class="f" data-rev style="--ar:4016 / 6016"><div class="m" style="background:#615c61"><img loading="lazy" decoding="async" alt="Azulejo, foto 9" srcset="/assets/img/azulejo-09-s.webp 900w, /assets/img/azulejo-09.webp 1600w, /assets/img/azulejo-09-xl.webp 2400w" sizes="(min-width:900px) 66vw, 100vw" src="/assets/img/azulejo-09-s.webp"></div><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:#fff;--w:22%;--r:8deg;right:-7%;top:-5%"></span><figcaption class="mono"><span>02.09</span><span>Azulejo</span></figcaption><button type="button" data-abrir="28" aria-label="Ver Azulejo 9 en grande"></button></figure></div>
     <div class="mas"><span class="mono">02 Azulejo · 10 fotos</span><button type="button" class="btn" data-ver="azulejo">Ver todas en cuadrícula</button></div>
   </section>
 
   <a class="sig" href="/estudio/" data-crece>
     <span class="sig-n mono">Siguiente colección · 03</span>
     <span class="sig-t disp">Estudio</span>
-    <span class="sig-foto" style="view-transition-name:foto-estudio;background:#93887a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/estudio-10-s.webp 800w, /assets/img/estudio-10.webp 1800w" sizes="100vw" src="/assets/img/estudio-10-s.webp"></span>
+    <span class="sig-foto" style="view-transition-name:foto-estudio;background:#93887a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/estudio-10-s.webp 900w, /assets/img/estudio-10.webp 1600w, /assets/img/estudio-10-xl.webp 2400w" sizes="100vw" src="/assets/img/estudio-10-s.webp"></span>
   </a>
 </main>
 
 <footer class="pie" id="contacto">
-  <p class="lema disp" data-split>Self love is the best love.</p>
+  <div class="pie-a">
+    <p class="lema disp" data-split>Self love is the best love.</p>
+    <div class="sellos-pie" aria-hidden="true" data-rev><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-c.webp);--ar:0.92;--c:var(--rojo);--w:100%;--r:-8deg;"></span><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:var(--rojo);--w:100%;--r:6deg;"></span><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:var(--rojo);--w:100%;--r:-4deg;"></span></div>
+  </div>
+  <img class="pie-glam" src="/assets/arte/glam-logo.webp" alt="" aria-hidden="true" loading="lazy" style="">
   <div class="acc" id="acc"></div>
   <div class="gigante svg" data-rev aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></div>
-  <div class="datos mono"><span>© Chula Streetwear</span><span>Fotografía: Omar Hidalgo · Ilustración Collab: Juan Joloja</span><span>v0.9.0 · __HASH__</span></div>
+  <div class="datos mono"><span>© Chula Streetwear</span><span>Fotografía: Omar Hidalgo · Ilustración Collab: Juan Joloja</span><span>v0.10.0 · __HASH__</span></div>
 </footer>
 
 <div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Todas las fotos" aria-hidden="true" data-lenis-prevent>

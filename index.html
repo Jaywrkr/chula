@@ -113,7 +113,6 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 
 /* Collab */
 .collab{position:relative;background:var(--rojo);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:center;padding:10vh var(--m);overflow:hidden}
-.collab .arte{width:100%;max-width:560px;aspect-ratio:1.15;background:#fff;-webkit-mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;justify-self:center}
 .collab .just{color:#fff}
 .collab h2{font-size:clamp(34px,4.4vw,70px);font-weight:500;line-height:.95;text-transform:uppercase;margin-bottom:28px}
 .collab h2 em{font-family:var(--serif);text-transform:none;font-weight:400}
@@ -161,7 +160,6 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
   .panel{margin-bottom:7vh;padding:9vh var(--m)}
   .panel .f{width:62vw}
   .collab{grid-template-columns:1fr;padding:9vh var(--m)}
-  .collab .arte{max-width:320px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.el{opacity:1;scale:1}}
 
@@ -230,8 +228,6 @@ html.lenis,html.lenis body{height:auto}
 .panel>*{z-index:1}
 .js .pie .gigante svg{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease)}
 .js .pie .gigante.ve svg{clip-path:inset(0)}
-.js .collab .arte{opacity:0;scale:.85;rotate:-6deg;transition:opacity 1s,scale 1.6s var(--ease),rotate 1.6s var(--ease)}
-.js .collab .arte.ve{opacity:1;scale:1;rotate:0deg}
 
 /* Barra que se esconde al bajar */
 .barra{transition:transform .5s var(--ease),background .3s,border-color .3s;view-transition-name:barra}
@@ -300,7 +296,7 @@ html.lenis,html.lenis body{height:auto}
 }
 @media (prefers-reduced-motion:reduce){
   .js [data-split] .w>span,.js .just b i,.js .ch-t .l{transform:none;opacity:1}
-  .js .f .m,.js .pie .gigante svg{clip-path:none}.js .panel::before{transform:none}.js .f .m img{scale:1}.js .f figcaption,.js .collab .arte{opacity:1;scale:1;rotate:0deg}
+  .js .f .m,.js .pie .gigante svg{clip-path:none}.js .panel::before{transform:none}.js .f .m img{scale:1}.js .f figcaption{}
   .cap,.sig{--p:1!important}
   ::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}
 }
@@ -347,6 +343,64 @@ html.lenis,html.lenis body{height:auto}
 .cur.osc .cur-t{color:var(--rojo)}
 @media (max-width:899px){.sonido .sn-t{display:none}.sonido{padding:0 6px;margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.sonido.on .ond i{animation:none;height:8px}}
+
+
+/* ══ v0.10 — ilustraciones de la marca por todo el sitio ══ */
+.sello,.arte,.cap-arte,.panel-arte,.lineas,.frase-arte,.obt-sello,.tb:not(img){display:block;aspect-ratio:var(--ar);background:var(--c,var(--rojo));-webkit-mask:var(--mask) center/contain no-repeat;mask:var(--mask) center/contain no-repeat}
+.sello{position:absolute;z-index:3;width:var(--w);rotate:var(--r);pointer-events:none;will-change:transform}
+.js .sello{scale:0;transition:scale .9s cubic-bezier(.3,1.6,.5,1) .5s}
+.js .ve .sello,.js .ve.sello,.js .ch.ve .sello,.js .cap.ve .sello{scale:1}
+.f .m+.sello{filter:drop-shadow(0 6px 14px rgba(40,0,0,.18))}
+.glam-e{display:block;position:relative;z-index:2;width:clamp(110px,12vw,200px);pointer-events:none;animation:brillo 14s linear infinite}
+@keyframes brillo{to{rotate:360deg}}
+.ch-foto{z-index:1}.ch-txt{position:relative;z-index:1}
+.panel-arte{position:absolute;left:50%;top:50%;width:min(64vw,900px);max-height:92%;transform:translate(-50%,-50%);z-index:0!important}
+.panel-arte{aspect-ratio:var(--ar);height:auto}
+.lineas{position:absolute;left:0;top:6%;width:clamp(90px,10vw,150px);z-index:1}
+.c > .f{z-index:1}
+.frase-b{position:relative;margin:6vh 0 12vh}
+.frase-b .frase{position:relative;z-index:1;margin:0 0 0 calc(100% / 12)}
+.frase-arte{position:absolute;right:0;top:50%;width:min(60vw,900px);transform:translateY(-50%) rotate(-6deg)}
+.obt-sello{position:absolute;right:var(--m);bottom:calc(17vw + 64px);width:clamp(64px,6vw,96px);animation:brillo 22s linear infinite;pointer-events:none;opacity:.95}
+.cap-arte{position:absolute;right:3%;bottom:-6%;width:var(--w);z-index:2;pointer-events:none;translate:calc((1 - var(--p)) * 6vw) 0;opacity:calc(var(--p) * 1.6 - .4)}
+.cap:nth-child(even) .cap-arte{right:auto;left:3%;translate:calc((1 - var(--p)) * -6vw) 0}
+.cap .sello{opacity:calc(var(--p) * 2 - 1)}
+
+/* Collab: tablero con las piezas de Juan Joloja */
+.collab{grid-template-columns:1.25fr 1fr}
+.tablero{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:auto;gap:clamp(12px,2vw,28px);align-items:center}
+.tb-carta{grid-column:1/span 2;grid-row:1/span 3}
+.tb-tigres{grid-column:3/span 4;grid-row:1/span 2}
+.tb-serp{grid-column:3/span 2;grid-row:3}
+.tb-globo{grid-column:5/span 2;grid-row:3}
+.tb-lineas{grid-column:1/span 1;grid-row:4;width:100%}
+.tb-tchula{grid-column:2/span 3;grid-row:4}
+img.tb-glam{grid-column:5/span 2;grid-row:4;width:100%;animation:brillo 18s linear infinite}
+.js .tablero .tb{opacity:0;translate:0 30px;transition:opacity .9s,translate 1.2s var(--ease)}
+.js .tablero.ve .tb{opacity:1;translate:0 0}
+.tablero .tb:nth-child(2){transition-delay:.1s}.tablero .tb:nth-child(3){transition-delay:.2s}.tablero .tb:nth-child(4){transition-delay:.3s}.tablero .tb:nth-child(5){transition-delay:.4s}.tablero .tb:nth-child(6){transition-delay:.5s}.tablero .tb:nth-child(7){transition-delay:.6s}
+
+/* Pie */
+.pie-a{display:flex;justify-content:space-between;align-items:flex-end;gap:4vw;margin-bottom:6vh}
+.pie-a .lema{margin-bottom:0}
+.sellos-pie{display:flex;gap:clamp(10px,2vw,28px);flex-shrink:0}
+.sellos-pie .sello{position:relative;width:clamp(56px,7vw,110px)}
+.pie-glam{display:block;width:min(46vw,560px);margin:0 0 4vh auto}
+
+@media (max-width:899px){
+  .collab{grid-template-columns:1fr}
+  .pie-a{flex-direction:column;align-items:flex-start}
+  .lineas{width:64px;top:-4%}
+  .frase-arte{width:90vw}
+  .obt-sello{bottom:calc(19vw + 58px)}
+  .glam-e{width:96px}
+  .panel-arte{width:120vw}
+  .ch .sello{display:none}
+}
+@media (prefers-reduced-motion:reduce){.js .sello{scale:1}.js .tablero .tb{opacity:1;translate:0 0}.glam-e,.obt-sello,img.tb-glam{animation:none}}
+.intro > p,.colecciones > h2,.colecciones > ul{position:relative;z-index:1}
+@media (max-width:899px){.cap .sello{right:auto;left:4%}}
+.intro{position:relative}
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -377,17 +431,20 @@ html.lenis,html.lenis body{height:auto}
       <div class="obt-top mono"><span id="obt-col">01 · Calle</span><span lang="ja">美ら</span></div>
       <div class="obt-dat mono"><span id="obt-n">01.01</span><span id="obt-exp">1/250s · ƒ2.8 · ISO 200</span></div>
       <div class="obt-reg" id="obt-reg" aria-hidden="true"></div>
+      <span class="obt-sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:#fff;"></span>
       <div class="obt-pista mono" id="obt-pista"></div>
       <button type="button" class="obt-inclina btn" id="obt-inclina" hidden>Inclina el teléfono para disparar</button>
     </div>
   </section>
 
   <section class="intro" aria-label="Chula">
+    <div class="fondo" aria-hidden="true"><span class="el" data-v="0.2" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--x:47.5%;--y:62%;--w:5vw;--c:var(--rojo)"></span><span class="el" data-v="-0.1" style="--mask:url(/assets/arte/tigre-trepa.webp);--ar:0.781;--x:84%;--y:2%;--w:15vw;--c:var(--rosa)"></span></div>
     <p class="just" data-rev><span><b>Self</b><b>love</b><b>is</b><b>the</b><b>best</b><b>love.</b></span><span><b>Streetwear</b><b>con</b><b>un</b><b>lado</b><b>que</b><b>brilla.</b></span><span><b>C</b><b>H</b><b>U</b><b>L</b><b>A</b></span><span><b>Colecciones</b><b>Calle</b><b>Azulejo</b><b>Estudio</b></span></p>
     <p class="just it" data-rev><span><b>Ropa</b><b>de</b><b>calle,</b><b>glam</b><b>y</b><b>sensual.</b></span><span><b>Piezas</b><b>eco</b><b>y</b><b>colaboraciones</b></span><span><b>con</b><b>artistas.</b><b>Tres</b><b>sesiones</b></span><span><b>de</b><b>fotos,</b><b>una</b><b>sola</b><b>marca.</b></span></p>
   </section>
 
   <section class="colecciones" id="colecciones" aria-labelledby="t-col">
+    <div class="fondo" aria-hidden="true"><span class="el" data-v="0.14" style="--mask:url(/assets/arte/chula-script.webp);--ar:2.552;--x:40%;--y:2%;--w:56vw;--c:var(--rosa)"></span><span class="el" data-v="-0.3" style="--mask:url(/assets/arte/insignia-c.webp);--ar:0.92;--x:88%;--y:62%;--w:9vw;--c:var(--rojo)"></span></div>
     <h2 id="t-col" class="disp" data-split>Conoce nuestras colecciones</h2>
     <ul class="lista" id="lista"><li><a href="/calle/" data-p="hero-01" data-col="calle"><img class="mini" src="/assets/img/hero-01-s.webp" alt="" loading="lazy"><span class="n">01</span><span class="t">calle</span><span class="c">Julio 2023 · 20 fotos</span><span class="v">Ver colección</span></a></li><li><a href="/azulejo/" data-p="azulejo-03" data-col="azulejo"><img class="mini" src="/assets/img/azulejo-03-s.webp" alt="" loading="lazy"><span class="n">02</span><span class="t">azulejo</span><span class="c">Julio 2023 · 10 fotos</span><span class="v">Ver colección</span></a></li><li><a href="/estudio/" data-p="estudio-10" data-col="estudio"><img class="mini" src="/assets/img/estudio-10-s.webp" alt="" loading="lazy"><span class="n">03</span><span class="t">estudio</span><span class="c">Noviembre 2023 · 16 fotos</span><span class="v">Ver colección</span></a></li><li><a href="#collab" data-p="estudio-03"><img class="mini" src="/assets/img/estudio-03-s.webp" alt="" loading="lazy"><span class="n">04</span><span class="t">collab</span><span class="c">Juan Joloja</span><span class="v">Ver</span></a></li></ul>
     <div class="flota" id="flota"><img alt=""></div>
@@ -395,28 +452,42 @@ html.lenis,html.lenis body{height:auto}
 
   <section class="caps" aria-label="Las tres colecciones">
     <a class="cap" href="/calle/" data-crece data-rev>
-      <span class="cap-foto" style="view-transition-name:foto-calle;background:#6f665a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/hero-01-s.webp 800w, /assets/img/hero-01.webp 1800w" sizes="100vw" src="/assets/img/hero-01-s.webp"></span>
+      <span class="cap-foto" style="view-transition-name:foto-calle;background:#6f665a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/hero-01-s.webp 900w, /assets/img/hero-01.webp 1600w, /assets/img/hero-01-xl.webp 2400w" sizes="100vw" src="/assets/img/hero-01-s.webp"></span>
       <span class="cap-n mono">01 — Julio 2023 · 20 fotos</span>
+      <span class="cap-arte" aria-hidden="true" style="--mask:url(/assets/arte/tigres-par.webp);--ar:1.273;--c:#fff;--w:34%"></span>
+      <span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:var(--rojo);--w:clamp(80px,9vw,140px);--r:10deg;right:4%;top:-6%"></span>
       <span class="cap-t disp">Calle</span>
       <span class="cap-v btn">Ver colección</span>
     </a>
     <a class="cap" href="/azulejo/" data-crece data-rev>
-      <span class="cap-foto" style="view-transition-name:foto-azulejo;background:#87878c"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/azulejo-03-s.webp 800w, /assets/img/azulejo-03.webp 1800w" sizes="100vw" src="/assets/img/azulejo-03-s.webp"></span>
+      <span class="cap-foto" style="view-transition-name:foto-azulejo;background:#87878c"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/azulejo-03-s.webp 900w, /assets/img/azulejo-03.webp 1600w, /assets/img/azulejo-03-xl.webp 2400w" sizes="100vw" src="/assets/img/azulejo-03-s.webp"></span>
       <span class="cap-n mono">02 — Julio 2023 · 10 fotos</span>
+      <span class="cap-arte" aria-hidden="true" style="--mask:url(/assets/arte/corazon-sagrado.webp);--ar:0.729;--c:#fff;--w:18%"></span>
+      <span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:var(--rojo);--w:clamp(80px,9vw,140px);--r:10deg;right:4%;top:-6%"></span>
       <span class="cap-t disp">Azulejo</span>
       <span class="cap-v btn">Ver colección</span>
     </a>
     <a class="cap" href="/estudio/" data-crece data-rev>
-      <span class="cap-foto" style="view-transition-name:foto-estudio;background:#93887a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/estudio-10-s.webp 800w, /assets/img/estudio-10.webp 1800w" sizes="100vw" src="/assets/img/estudio-10-s.webp"></span>
+      <span class="cap-foto" style="view-transition-name:foto-estudio;background:#93887a"><img loading="lazy" decoding="async" alt="" srcset="/assets/img/estudio-10-s.webp 900w, /assets/img/estudio-10.webp 1600w, /assets/img/estudio-10-xl.webp 2400w" sizes="100vw" src="/assets/img/estudio-10-s.webp"></span>
       <span class="cap-n mono">03 — Noviembre 2023 · 16 fotos</span>
+      <span class="cap-arte" aria-hidden="true" style="--mask:url(/assets/arte/tigre-trepa.webp);--ar:0.781;--c:#fff;--w:24%"></span>
+      <span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-c.webp);--ar:0.92;--c:var(--rojo);--w:clamp(80px,9vw,140px);--r:10deg;right:4%;top:-6%"></span>
       <span class="cap-t disp">Estudio</span>
       <span class="cap-v btn">Ver colección</span>
     </a>
   </section>
 
   <section class="collab" id="collab" aria-labelledby="t-collab">
-    <span class="arte" aria-hidden="true" data-rev></span>
-    <div>
+    <div class="tablero" data-rev aria-hidden="true">
+      <span class="tb tb-carta" aria-hidden="true" style="--mask:url(/assets/arte/corazon-carta.webp);--ar:0.493;--c:#fff;"></span>
+      <span class="tb tb-tigres" aria-hidden="true" style="--mask:url(/assets/arte/tigres-par.webp);--ar:1.273;--c:#fff;"></span>
+      <span class="tb tb-serp" aria-hidden="true" style="--mask:url(/assets/arte/chula-serpiente.webp);--ar:2.22;--c:#fff;"></span>
+      <span class="tb tb-globo" aria-hidden="true" style="--mask:url(/assets/arte/chula-globo.webp);--ar:1.749;--c:#fff;"></span>
+      <span class="tb tb-lineas" aria-hidden="true" style="--mask:url(/assets/arte/selflove-lineas.webp);--ar:0.51;--c:var(--rosa);"></span>
+      <span class="tb tb-tchula" aria-hidden="true" style="--mask:url(/assets/arte/tigre-chula.webp);--ar:1.267;--c:#fff;"></span>
+      <img class="tb tb-glam" src="/assets/arte/glam-estrella.webp" alt="" aria-hidden="true" loading="lazy" style="">
+    </div>
+    <div class="collab-txt">
       <h2 id="t-collab" class="disp" data-split>Chula Collab <em>× Juan Joloja</em></h2>
       <p class="just" data-rev><span><b>Edición</b><b>especial.</b><b>Dos</b><b>tigres,</b></span><span><b>una</b><b>estrella</b><b>y</b><b>la</b><b>marca</b></span><span><b>en</b><b>el</b><b>medio.</b><b>Ilustración</b></span><span><b>hecha</b><b>para</b><b>Chula.</b></span></p>
     </div>
@@ -424,10 +495,14 @@ html.lenis,html.lenis body{height:auto}
 </main>
 
 <footer class="pie" id="contacto">
-  <p class="lema disp" data-split>Self love is the best love.</p>
+  <div class="pie-a">
+    <p class="lema disp" data-split>Self love is the best love.</p>
+    <div class="sellos-pie" aria-hidden="true" data-rev><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-c.webp);--ar:0.92;--c:var(--rojo);--w:100%;--r:-8deg;"></span><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-estrella.webp);--ar:1.0;--c:var(--rojo);--w:100%;--r:6deg;"></span><span class="sello" aria-hidden="true" style="--mask:url(/assets/arte/insignia-corazon.webp);--ar:0.789;--c:var(--rojo);--w:100%;--r:-4deg;"></span></div>
+  </div>
+  <img class="pie-glam" src="/assets/arte/glam-logo.webp" alt="" aria-hidden="true" loading="lazy" style="">
   <div class="acc" id="acc"></div>
   <div class="gigante svg" data-rev aria-hidden="true"><svg viewBox="0 0 666 150" aria-hidden="true"><use href="#logo" width="666" height="150"/></svg></div>
-  <div class="datos mono"><span>© Chula Streetwear</span><span>Fotografía: Omar Hidalgo · Ilustración Collab: Juan Joloja</span><span>v0.9.0 · __HASH__</span></div>
+  <div class="datos mono"><span>© Chula Streetwear</span><span>Fotografía: Omar Hidalgo · Ilustración Collab: Juan Joloja</span><span>v0.10.0 · __HASH__</span></div>
 </footer>
 
 <div class="indice" id="indice" role="dialog" aria-modal="true" aria-label="Todas las fotos" aria-hidden="true" data-lenis-prevent>

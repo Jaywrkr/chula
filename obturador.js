@@ -12,7 +12,10 @@
   const obt = $("#obt"), pin = $(".obt-pin"), cv = $("#obt-c"), ctx = cv.getContext("2d"), flash = $("#obt-flash");
   const barra = $("#barra"), marca = $(".obt-marca");
   const chico = innerWidth < 700;
-  const url = (f) => chico ? `/assets/img/${f.src}-s.webp` : `/assets/frames/${f.src}.webp`;
+  // ráfaga con la versión media; cuando la foto se queda quieta, se cambia por la grande (nítida en pantallas grandes)
+  const url = (f) => `/assets/img/${f.src}${chico ? "-s" : ""}.webp`;
+  const urlNitida = (f) => `/assets/img/${f.src}${chico ? "" : "-xl"}.webp`;
+  const nitidas = {};
   const VEL = ["1/125s", "1/160s", "1/200s", "1/250s", "1/320s", "1/500s"], AP = ["ƒ1.8", "ƒ2.2", "ƒ2.8", "ƒ4"], ISO = ["ISO 100", "ISO 200", "ISO 400"];
   const datos = (i) => `${VEL[i % VEL.length]} · ${AP[(i * 7) % AP.length]} · ${ISO[(i * 5) % ISO.length]}`;
   const dos = (n) => String(n).padStart(2, "0");
@@ -43,7 +46,7 @@
         carga.classList.add("abre");
         document.documentElement.classList.remove("cargando");
         setTimeout(() => carga.remove(), 1300);
-        cargarResto();
+        cargarResto(); pedirNitida();
       });
     }, espera);
   }
@@ -65,7 +68,7 @@
   }
   for (; pedidos < PRIMEROS; pedidos++) pedir(pedidos);
   function cargarResto() { for (let k = 0; k < 3 && pedidos < N; k++) pedir(pedidos++); }
-  if (!conCarga) addEventListener("load", cargarResto, { once: true });
+  if (!conCarga) addEventListener("load", () => { cargarResto(); pedirNitida(); }, { once: true });
 
   // ── Marcas de cuadros (como contador de película)
   $("#obt-reg").innerHTML = cuadros.map((f, i) => `<i class="${i > 0 && cuadros[i - 1].num !== f.num ? "sep" : ""}"></i>`).join("");
@@ -80,7 +83,7 @@
   function cercana(i) { for (let d = 0; d < N; d++) { if (imgs[(i + d) % N]) return (i + d) % N; if (imgs[(i - d + N) % N]) return (i - d + N) % N; } return -1; }
   function pintar() {
     const j = cercana(actual); if (j < 0) return;
-    const im = imgs[j], iw = im.naturalWidth, ih = im.naturalHeight;
+    const im = nitidas[j] || imgs[j], iw = im.naturalWidth, ih = im.naturalHeight;
     const s = Math.max(cv.width / iw, cv.height / ih);
     const w = iw * s, h = ih * s;
     ctx.drawImage(im, (cv.width - w) / 2, Math.min(0, (cv.height - h) * 0.3), w, h);
@@ -91,9 +94,19 @@
     ticks.forEach((t, k) => t.classList.toggle("on", k === actual));
   }
   let ultimoFlash = 0;
+  let tNitida = 0;
+  function pedirNitida() {
+    clearTimeout(tNitida);
+    tNitida = setTimeout(() => {
+      const i = actual; if (nitidas[i] || !abierta) return;
+      const im = new Image(); im.decoding = "async";
+      im.onload = () => { nitidas[i] = im; if (i === actual) pintar(); };
+      im.src = urlNitida(cuadros[i]);
+    }, 450);
+  }
   function ir(d, conFlash) {
     actual = (actual + d + N) % N;
-    pintar();
+    pintar(); pedirNitida();
     const ahora = performance.now();
     if (conFlash && ahora - ultimoFlash > 70) {
       ultimoFlash = ahora;
@@ -152,7 +165,7 @@
   }
 
   // ── Si nadie toca nada, la ráfaga avanza sola y despacio
-  setInterval(() => { if (!reduce && abierta && performance.now() - quieto > 1800 && prog < 0.5 && document.visibilityState === "visible") ir(1, false); }, 650);
+  setInterval(() => { if (!reduce && abierta && performance.now() - quieto > 1800 && prog < 0.5 && document.visibilityState === "visible") ir(1, false); }, 1600);
 
   // ── Al bajar, la foto se encoge y deja paso a la web
   function alBajar() {
