@@ -68,9 +68,9 @@
   });
 
   // Elementos de marca: aparecen al llegar y se mueven a otra velocidad que las fotos
-  const els = $$(".el"), portada = $("#portada");
+  const els = $$(".el");
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("ve"); io.unobserve(x.target); } }), { threshold: 0.05 });
-  els.forEach((e) => io.observe(e)); io.observe(portada);
+  els.forEach((e) => io.observe(e));
   let tick = false;
   function mover() {
     tick = false;
