@@ -10,7 +10,9 @@ Web tipo galería de colecciones (no tienda) de **Chula Streetwear**, la marca d
 - `calle/`, `azulejo/`, `estudio/` — una página por colección con todas sus fotos, elementos de marca detrás y "Siguiente colección" al final.
 - Las páginas se generan con un script (fuera del repo) a partir de `assets/fotos.json`; los datos de fotos van en `window.CHULA_COLS`.
 - `app.js` — scroll suave (Lenis, en `assets/vendor/`), textos que entran palabra por palabra, fotos que se revelan con máscara, parallax de los elementos de marca, barra que se esconde al bajar, paso entre páginas (la foto viaja de una página a la otra; en navegadores sin esa función, una cortina roja), "Ver todo" y visor.
-- `obturador.js` — la portada de la ráfaga de fotos. `assets/frames/` — sus cuadros a 1280 px.
+- `obturador.js` — la portada de la ráfaga de fotos: pantalla de carga que cuenta los cuadros y se abre como cortina de cámara (solo al llegar de afuera), mouse, dedo o inclinación del teléfono. `assets/frames/` — sus cuadros a 1280 px.
+- Cursor propio con etiquetas (Dispara, Ver, Entrar, Siguiente) y sonido del obturador opcional (botón Sonido; apagado por defecto, se recuerda en el navegador), en `app.js`.
+- El CSS va dentro de cada página al generarla; el logo va una sola vez por página como símbolo.
 - `styles.css` — diseño. `assets/fonts/` — fuentes alojadas en el sitio.
 - `assets/img/` — fotos WebP: `nombre.webp` (1800 px) y `nombre-s.webp` (800 px).
 - `assets/brand/` — logo, ícono, estrella, corazón y dibujos de Chula Collab.
@@ -21,4 +23,4 @@ Web tipo galería de colecciones (no tienda) de **Chula Streetwear**, la marca d
 Contacto (Instagram/WhatsApp): se llena en `window.CHULA_CONTACTO` dentro de cada página; si queda vacío, los botones no aparecen.
 
 ## Fuentes
-Fraunces (títulos, con sus ejes "suave" y "torcido" que conversan con las curvas del logo), Inter Tight (texto) y Space Mono (datos). Las tres alojadas en `assets/fonts/`.
+Fraunces (títulos, con sus ejes "suave" y "torcido" que conversan con las curvas del logo), Inter Tight (texto) y Space Mono (datos). Las tres alojadas en `assets/fonts/`, recortadas a los caracteres en español; Fraunces fijada en su versión suave y torcida.

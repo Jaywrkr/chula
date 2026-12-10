@@ -1,4 +1,4 @@
-// Chula v0.8 — movimiento: scroll suave, textos que entran palabra por palabra, fotos que se revelan con máscara,
+// Chula v0.9 — cursor propio, sonido del obturador opcional, movimiento: scroll suave, textos que entran palabra por palabra, fotos que se revelan con máscara,
 // paso entre páginas (la foto viaja de una página a la otra) y elementos de marca detrás de las fotos.
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -23,6 +23,79 @@
   }
   const parar = () => lenis && lenis.stop();
   const seguir = () => lenis && lenis.start();
+  // mientras la pantalla de carga está puesta, no se baja
+  if (lenis && root.classList.contains("cargando")) {
+    parar();
+    new MutationObserver((m, o) => { if (!root.classList.contains("cargando")) { seguir(); o.disconnect(); } }).observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // ── Sonido del obturador (apagado por defecto; se recuerda en este navegador)
+  const SON = { on: false, ctx: null, ruido: null, ult: 0 };
+  const btnSon = $("#sonido");
+  const guardar = (v) => { try { localStorage.setItem("chula-sonido", v ? "1" : "0"); } catch (e) {} };
+  function preparar() {
+    if (SON.ctx) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    SON.ctx = new AC();
+    const n = Math.floor(SON.ctx.sampleRate * 0.05);
+    SON.ruido = SON.ctx.createBuffer(1, n, SON.ctx.sampleRate);
+    const d = SON.ruido.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  }
+  function golpe(t, vol, frec) {
+    const c = SON.ctx, src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = SON.ruido; f.type = "bandpass"; f.frequency.value = frec; f.Q.value = 0.9;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+    src.connect(f).connect(g).connect(c.destination); src.start(t);
+  }
+  SON.clic = () => {
+    if (!SON.on || !SON.ctx) return;
+    const ahora = performance.now(); if (ahora - SON.ult < 60) return; SON.ult = ahora;
+    const t = SON.ctx.currentTime;
+    golpe(t, 0.5, 3200 + Math.random() * 600); golpe(t + 0.038, 0.28, 1900 + Math.random() * 300);
+  };
+  function ponerSonido(v) {
+    SON.on = v; btnSon.setAttribute("aria-pressed", v); btnSon.classList.toggle("on", v);
+    $(".sn-t", btnSon).textContent = v ? "Sonido sí" : "Sonido";
+  }
+  btnSon.addEventListener("click", () => {
+    preparar(); if (SON.ctx && SON.ctx.state === "suspended") SON.ctx.resume();
+    ponerSonido(!SON.on); guardar(SON.on); SON.clic();
+  });
+  try { if (localStorage.getItem("chula-sonido") === "1") {
+    ponerSonido(true);
+    // el navegador pide un gesto antes de sonar: se prepara con el primer toque o clic
+    addEventListener("pointerdown", () => { preparar(); SON.ctx && SON.ctx.resume(); }, { once: true });
+  } } catch (e) {}
+  window.CHULA_SONIDO = SON;
+
+  // ── Cursor propio (solo con mouse)
+  if (matchMedia("(pointer:fine)").matches && !reduce) {
+    const cur = document.createElement("div");
+    cur.className = "cur"; cur.setAttribute("aria-hidden", "true"); cur.innerHTML = '<span class="cur-t"></span>';
+    document.body.append(cur); root.classList.add("con-cursor");
+    const ETQ = [[".obt-pin", "◀ Dispara ▶"], [".cap, .lista a[data-col]", "Entrar"], [".sig", "Siguiente"], [".f, .ch-foto, .indice .grilla button", "Ver"]];
+    let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y, visto = false;
+    addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!visto) { visto = true; cx = x; cy = y; cur.classList.add("ve"); }
+      const t = e.target;
+      let etq = "";
+      for (const [sel, txt] of ETQ) if (t.closest && t.closest(sel)) { etq = txt; break; }
+      cur.classList.toggle("txt", !!etq);
+      cur.classList.toggle("link", !etq && !!(t.closest && t.closest("a, button")));
+      cur.classList.toggle("osc", !!(t.closest && t.closest(".obt-pin, .panel, .collab, .cortina")));
+      if (etq) $(".cur-t", cur).textContent = etq;
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cur.classList.remove("ve"));
+    addEventListener("pointerdown", () => cur.classList.add("pres"));
+    addEventListener("pointerup", () => cur.classList.remove("pres"));
+    const seguirCur = () => { cx += (x - cx) * 0.22; cy += (y - cy) * 0.22; cur.style.transform = `translate3d(${cx}px,${cy}px,0)`; requestAnimationFrame(seguirCur); };
+    requestAnimationFrame(seguirCur);
+  }
+
+  // sonido al entrar a otra página
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href^='/']"); if (a) SON.clic(); }, true);
 
   // ── Partir textos en palabras (títulos) y animar las palabras de los textos justificados
   let n = 0;
@@ -141,9 +214,10 @@
 
   // ── Ver todo (cuadrícula de todas las fotos)
   const indice = $("#indice");
-  $("#indice-grupos").innerHTML = COLS.map((c) => `<div class="grupo" id="g-${c.id}"><h3><span>${c.num} ${c.t}</span><a class="mono" href="/${c.id}/">Abrir colección →</a></h3><div class="grilla">${
-    c.lista.map((f) => { const i = todas.findIndex((x) => x.src === f.src); return `<button type="button" data-abrir="${i}" aria-label="${c.t} ${todas[i].n}"><img loading="lazy" src="${src(f, 1)}" alt=""></button>`; }).join("")}</div></div>`).join("");
-  const abrirIndice = (id) => { indice.classList.add("abierto"); indice.setAttribute("aria-hidden", "false"); root.style.overflow = "hidden"; parar(); if (id) $(`#g-${id}`).scrollIntoView(); else indice.scrollTop = 0; $(".cerrar-i").focus(); };
+  let indiceListo = false;
+  const armarIndice = () => { if (indiceListo) return; indiceListo = true; $("#indice-grupos").innerHTML = COLS.map((c) => `<div class="grupo" id="g-${c.id}"><h3><span>${c.num} ${c.t}</span><a class="mono" href="/${c.id}/">Abrir colección →</a></h3><div class="grilla">${
+    c.lista.map((f) => { const i = todas.findIndex((x) => x.src === f.src); return `<button type="button" data-abrir="${i}" aria-label="${c.t} ${todas[i].n}"><img loading="lazy" src="${src(f, 1)}" alt=""></button>`; }).join("")}</div></div>`).join(""); };
+  const abrirIndice = (id) => { armarIndice(); indice.classList.add("abierto"); indice.setAttribute("aria-hidden", "false"); root.style.overflow = "hidden"; parar(); if (id) $(`#g-${id}`).scrollIntoView(); else indice.scrollTop = 0; $(".cerrar-i").focus(); };
   const cerrarIndice = () => { indice.classList.remove("abierto"); indice.setAttribute("aria-hidden", "true"); root.style.overflow = ""; seguir(); };
   $("#ver-todo").addEventListener("click", () => abrirIndice(pag !== "home" ? pag : ""));
   $(".cerrar-i").addEventListener("click", cerrarIndice);
@@ -162,7 +236,7 @@
   }
   function abrir(i) { previo = document.activeElement; pos = i; pintar(); visor.classList.add("abierto"); visor.setAttribute("aria-hidden", "false"); root.style.overflow = "hidden"; parar(); $(".v-cerrar", visor).focus(); }
   function cerrar() { visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true"); if (!indice.classList.contains("abierto")) { root.style.overflow = ""; seguir(); } previo && previo.focus({ preventScroll: true }); }
-  const paso = (d) => { pos = (pos + d + todas.length) % todas.length; pintar(); };
+  const paso = (d) => { pos = (pos + d + todas.length) % todas.length; pintar(); SON.clic(); };
   document.addEventListener("click", (e) => {
     const a = e.target.closest("[data-abrir]"); if (a) { abrir(+a.dataset.abrir); return; }
     const v = e.target.closest("[data-ver]"); if (v) abrirIndice(v.dataset.ver);
