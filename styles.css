@@ -1,12 +1,12 @@
-@font-face{font-family:"Fraunces";src:url(/assets/fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Fraunces";src:url(/assets/fonts/fraunces-latin-full-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/assets/fonts/fraunces-disp-normal.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/assets/fonts/fraunces-disp-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-wght-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Space Mono";src:url(/assets/fonts/space-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 /* Chula — galería de colecciones. Base: Miyabi (blanco, barra con bloque de color, texto justificado,
    lista de colecciones). Arte: Void (fotos tal cual, logo rojo encima, paneles rojos). Elementos de marca detrás. */
 :root{
-  --blanco:#fbfaf8;--tinta:#141414;--gris:#8a8885;--linea:#e2c9c7;
+  --blanco:#fbfaf8;--tinta:#141414;--gris:#6d6a67;--linea:#e2c9c7;
   --rojo:#a3080f;--rojo2:#d8121b;--rosa:#f3d9d6;
   --sans:"Inter Tight",system-ui,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--serif:"Fraunces",Georgia,serif;--disp:"Fraunces",Georgia,serif;
   --m:clamp(16px,4vw,64px);--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
@@ -16,6 +16,7 @@
 html{background:var(--blanco);color:var(--tinta);-webkit-text-size-adjust:100%;scrollbar-width:thin;scrollbar-color:var(--rojo) transparent}
 ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--rojo)}::-webkit-scrollbar-track{background:transparent}
 body{font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
 img{display:block;max-width:100%}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit;text-decoration:none}
 .svg svg{display:block;width:100%;height:auto}
 .cap{text-transform:uppercase;letter-spacing:.04em}
@@ -95,7 +96,7 @@ img{display:block;max-width:100%}button{font:inherit;color:inherit;background:no
 
 /* Collab */
 .collab{position:relative;background:var(--rojo);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:var(--m);align-items:center;padding:10vh var(--m);overflow:hidden}
-.collab .arte{width:100%;max-width:560px;aspect-ratio:1.15;background:#fff;-webkit-mask:url(/assets/brand/colab-tigres.png) center/contain no-repeat;mask:url(/assets/brand/colab-tigres.png) center/contain no-repeat;justify-self:center}
+.collab .arte{width:100%;max-width:560px;aspect-ratio:1.15;background:#fff;-webkit-mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;mask:url(/assets/brand/colab-tigres.webp) center/contain no-repeat;justify-self:center}
 .collab .just{color:#fff}
 .collab h2{font-size:clamp(34px,4.4vw,70px);font-weight:500;line-height:.95;text-transform:uppercase;margin-bottom:28px}
 .collab h2 em{font-family:var(--serif);text-transform:none;font-weight:400}
@@ -286,3 +287,46 @@ html.lenis,html.lenis body{height:auto}
   .cap,.sig{--p:1!important}
   ::view-transition-group(*),::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* ══ v0.9 — pantalla de carga, cursor, sonido, inclinar ══ */
+.carga{display:none}
+.js .carga{display:block;position:fixed;inset:0;z-index:300;pointer-events:none}
+.cargando body{overflow:hidden}
+.carga-sup,.carga-inf{position:absolute;left:0;right:0;height:50.5%;background:#0d0d0d;transition:transform 1s cubic-bezier(.8,0,.15,1)}
+.carga-sup{top:0}.carga-inf{bottom:0}
+.carga.abre .carga-sup{transform:translateY(-100%)}
+.carga.abre .carga-inf{transform:translateY(100%)}
+.carga-c{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;color:#fff;transition:opacity .35s}
+.carga.abre .carga-c{opacity:0}
+.carga-logo{width:min(34vw,220px);color:var(--rojo2)}
+.carga-n{font-size:clamp(90px,15vw,220px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#fff}
+.carga-t{display:flex;flex-direction:column;align-items:center;gap:6px;color:#bdb8b4}
+.carga-barra{display:block;width:min(60vw,360px);height:1px;background:rgba(255,255,255,.18)}
+.carga-barra i{display:block;height:100%;background:var(--rojo2);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+
+.sonido{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 10px;color:var(--gris);font-size:10px;transition:color .25s}
+.sonido:hover,.sonido.on{color:var(--rojo)}
+.sobre-obt:not(.solida) .sonido{color:#fff}
+.ond{display:flex;align-items:center;gap:2px;height:12px}
+.ond i{display:block;width:2px;height:3px;background:currentColor;transition:height .3s}
+.sonido.on .ond i{animation:onda .9s ease-in-out infinite}
+.sonido.on .ond i:nth-child(2){animation-delay:-.3s}.sonido.on .ond i:nth-child(3){animation-delay:-.6s}.sonido.on .ond i:nth-child(4){animation-delay:-.15s}
+@keyframes onda{0%,100%{height:3px}50%{height:12px}}
+
+.obt-inclina{position:absolute;left:50%;top:58%;transform:translateX(-50%);z-index:3}
+
+.con-cursor,.con-cursor *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;z-index:400;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .3s}
+.cur.ve{opacity:1}
+.cur::before{content:"";position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:var(--rojo2);transform:translate(-50%,-50%);transition:width .4s var(--ease),height .4s var(--ease),background .3s,border-color .3s}
+.cur.link::before{width:44px;height:44px;background:transparent;border:1px solid var(--rojo2)}
+.cur.txt::before{width:96px;height:96px;background:var(--rojo2)}
+.cur.osc.link::before{border-color:#fff}
+.cur.osc.txt::before{background:#fff}
+.cur.pres::before{width:8px;height:8px}
+.cur.txt.pres::before{width:84px;height:84px}
+.cur-t{position:absolute;left:0;top:0;transform:translate(-50%,-50%) scale(.6);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:#fff;opacity:0;transition:opacity .25s,transform .4s var(--ease)}
+.cur.txt .cur-t{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cur.osc .cur-t{color:var(--rojo)}
+@media (max-width:899px){.sonido .sn-t{display:none}.sonido{padding:0 6px;margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.sonido.on .ond i{animation:none;height:8px}}
