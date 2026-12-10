@@ -164,8 +164,15 @@
     }
     // la barra se esconde al bajar y vuelve al subir
     const y = scrollY;
-    if (barra) barra.classList.toggle("oculta", y > ultimoY && y > innerHeight * 0.9 && !$(".abierto"));
-    ultimoY = y;
+    // con margen: solo cambia tras 12 px seguidos en una dirección, y al llegar al final no se mueve
+    // (antes el rebote del scroll al final la hacía temblar)
+    const fin = document.documentElement.scrollHeight - innerHeight - 4;
+    const dy = y - ultimoY;
+    if (barra && Math.abs(dy) >= 12 && y < fin) {
+      const ocultar = dy > 0 && y > innerHeight * 0.9 && !$(".abierto");
+      if (ocultar !== barra.classList.contains("oculta")) barra.classList.toggle("oculta", ocultar);
+      ultimoY = y;
+    } else if (y <= innerHeight * 0.9) { barra && barra.classList.remove("oculta"); ultimoY = y; }
   }
   if (lenis) lenis.on("scroll", alBajar); else addEventListener("scroll", alBajar, { passive: true });
   addEventListener("resize", alBajar);
