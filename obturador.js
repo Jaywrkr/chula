@@ -131,37 +131,13 @@
   const pista = $("#obt-pista");
   pista.textContent = toque ? "Desliza · dispara" : "Mueve el mouse · dispara";
 
-  // ── En el teléfono: inclinarlo de lado a lado dispara la ráfaga
-  const btnInc = $("#obt-inclina");
-  let g0 = null, gAcum = 0, prog = 0;
-  function alInclinar(e) {
-    if (e.gamma == null || prog > 0.5) { g0 = e.gamma; return; }
-    if (g0 !== null) {
-      gAcum += e.gamma - g0;
-      while (Math.abs(gAcum) >= 2.6) {
-        ir(Math.sign(gAcum), true); gAcum -= Math.sign(gAcum) * 2.6;
-        if (navigator.vibrate) navigator.vibrate(4);
-      }
-      quieto = performance.now();
-    }
-    g0 = e.gamma;
-  }
-  function activarInclinacion() {
-    addEventListener("deviceorientation", alInclinar);
-    btnInc.hidden = true;
-    pista.textContent = "Inclina · dispara";
-  }
-  if (toque && "DeviceOrientationEvent" in window && !reduce) {
-    if (typeof DeviceOrientationEvent.requestPermission === "function") {
-      // iPhone: pide permiso con un toque
-      btnInc.hidden = false;
-      btnInc.addEventListener("click", () => {
-        DeviceOrientationEvent.requestPermission().then((r) => {
-          if (r === "granted") activarInclinacion();
-          else { btnInc.textContent = "Sin permiso: desliza el dedo"; setTimeout(() => (btnInc.hidden = true), 2200); }
-        }).catch(() => (btnInc.hidden = true));
-      });
-    } else activarInclinacion();
+  // ── En el teléfono: una seña animada de un dedo que desliza; se va después del primer deslizamiento
+  let prog = 0;
+  const gesto = $("#obt-gesto");
+  if (toque && gesto) {
+    gesto.hidden = false;
+    let movido = 0;
+    pin.addEventListener("pointermove", () => { if (++movido > 6) gesto.classList.add("fuera"); }, { passive: true });
   }
 
   // ── Si nadie toca nada, la ráfaga avanza sola y despacio
