@@ -6,16 +6,19 @@ Web tipo galería de colecciones (no tienda) de **Chula Streetwear**, la marca d
 - **Sin dependencias:** HTML, CSS y JS a mano. Sin funciones de servidor.
 
 ## Estructura
-- `index.html` — página (logos en SVG dentro del HTML; datos de fotos en `window.CHULA_FOTOS`).
-- `styles.css`, `main.js` — diseño, colecciones (5 fotos por colección en la página; el resto en "Ver toda la colección"), elementos de fondo con movimiento, "Ver todo" y visor.
-- `assets/img/` — fotos WebP: `nombre.webp` (1800 px) y `nombre-s.webp` (800 px, la que usa el efecto).
-- `assets/brand/colab-tigres.png`, `script-chula.png` — dibujos sacados de los archivos de Chula Collab, usados como sellos e interludios.
-- `assets/brand/` — logo, ícono, estrella y corazón en SVG.
-- `tools/version.mjs` — pone el hash del commit en el pie durante el build de Vercel.
+- `index.html` — portada: obturador a pantalla completa, intro, lista de colecciones, los tres capítulos que crecen al bajar, Collab y pie.
+- `calle/`, `azulejo/`, `estudio/` — una página por colección con todas sus fotos, elementos de marca detrás y "Siguiente colección" al final.
+- Las páginas se generan con un script (fuera del repo) a partir de `assets/fotos.json`; los datos de fotos van en `window.CHULA_COLS`.
+- `app.js` — scroll suave (Lenis, en `assets/vendor/`), textos que entran palabra por palabra, fotos que se revelan con máscara, parallax de los elementos de marca, barra que se esconde al bajar, paso entre páginas (la foto viaja de una página a la otra; en navegadores sin esa función, una cortina roja), "Ver todo" y visor.
+- `obturador.js` — la portada de la ráfaga de fotos. `assets/frames/` — sus cuadros a 1280 px.
+- `styles.css` — diseño. `assets/fonts/` — fuentes alojadas en el sitio.
+- `assets/img/` — fotos WebP: `nombre.webp` (1800 px) y `nombre-s.webp` (800 px).
+- `assets/brand/` — logo, ícono, estrella, corazón y dibujos de Chula Collab.
+- `tools/version.mjs` — pone el hash del commit en el pie de cada página durante el build de Vercel.
 
 ## Contenido
-**01 Calle** (20 fotos), **02 Azulejo** (10), **03 Estudio** (16). El contador de descubiertas vive solo en la visita (no se guarda).
-Contacto (Instagram/WhatsApp): se llena en `window.CHULA_CONTACTO` dentro de `index.html`; si queda vacío, los botones no aparecen.
+**01 Calle** (20 fotos), **02 Azulejo** (10), **03 Estudio** (16).
+Contacto (Instagram/WhatsApp): se llena en `window.CHULA_CONTACTO` dentro de cada página; si queda vacío, los botones no aparecen.
 
 ## Fuentes
-Inter Tight, Space Mono e Instrument Serif (solo en "the best love"), de Google Fonts.
+Fraunces (títulos, con sus ejes "suave" y "torcido" que conversan con las curvas del logo), Inter Tight (texto) y Space Mono (datos). Las tres alojadas en `assets/fonts/`.

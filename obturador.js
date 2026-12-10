@@ -1,13 +1,11 @@
 // Chula — "El obturador". Portada a pantalla completa: al mover el mouse (o deslizar el dedo) las fotos de
 // las sesiones pasan cuadro por cuadro como una ráfaga de cámara. Las fotos no se alteran: solo cambia cuál se ve.
 (() => {
-  const F = window.CHULA_FOTOS;
   const $ = (s) => document.querySelector(s);
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const toque = matchMedia("(pointer:coarse)").matches;
-  const SES = [["calle", "01", "Calle"], ["azulejo", "02", "Azulejo"], ["estudio", "03", "Estudio"]];
   const cuadros = [];
-  SES.forEach(([id, num, t]) => (id === "calle" ? [...F.hero, ...F.calle] : F[id]).forEach((f, k) => cuadros.push({ ...f, num, t, k: k + 1 })));
+  window.CHULA_COLS.forEach((c) => c.lista.forEach((f, k) => cuadros.push({ ...f, num: c.num, t: c.t, k: k + 1 })));
   const N = cuadros.length;
   const obt = $("#obt"), pin = $(".obt-pin"), cv = $("#obt-c"), ctx = cv.getContext("2d"), flash = $("#obt-flash");
   const barra = $("#barra"), marca = $(".obt-marca");
