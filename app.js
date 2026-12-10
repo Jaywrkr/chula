@@ -8,6 +8,7 @@
   const pag = document.body.dataset.pag;
   const dos = (n) => String(n).padStart(2, "0");
   const src = (f, s) => `/assets/img/${f.src}${s ? "-s" : ""}.webp`;
+  const grande = (f) => `/assets/img/${f.src}${innerWidth * (devicePixelRatio || 1) > 1700 ? "-xl" : ""}.webp`;
 
   // ── Datos: todas las fotos en el mismo orden que el generador
   const COLS = window.CHULA_COLS;
@@ -132,7 +133,7 @@
   requestAnimationFrame(() => setTimeout(() => $$(".ch").forEach((e) => e.classList.add("ve")), 80));
 
   // ── Movimiento ligado al scroll: elementos de marca (parallax) y fotos que crecen
-  const els = $$(".el"), crece = $$("[data-crece]"), barra = $("#barra");
+  const els = $$(".el"), crece = $$("[data-crece]"), barra = $("#barra"), sellos = $$(".sello");
   let ultimoY = scrollY;
   function alBajar() {
     const H = innerHeight;
@@ -142,6 +143,11 @@
         if (r.bottom < -H || r.top > H * 2) return;
         const d = r.top + r.height / 2 - H / 2;
         e.style.transform = `translate3d(0,${(d * +e.dataset.v).toFixed(1)}px,0) rotate(${(d * +e.dataset.v * 0.02).toFixed(2)}deg)`;
+      });
+      sellos.forEach((e) => {
+        const r = e.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > H) return;
+        e.style.transform = `rotate(${((r.top - H / 2) * 0.035).toFixed(2)}deg)`;
       });
       crece.forEach((e) => {
         const r = e.getBoundingClientRect();
@@ -228,11 +234,11 @@
   function pintar() {
     const f = todas[pos];
     vImg.classList.add("carga"); vImg.style.setProperty("--c", f.c);
-    const pre = new Image(); pre.onload = () => { vImg.src = pre.src; vImg.classList.remove("carga"); }; pre.src = src(f);
+    const pre = new Image(); pre.onload = () => { vImg.src = pre.src; vImg.classList.remove("carga"); }; pre.src = grande(f);
     vImg.alt = `${f.col.t}, foto ${f.n}`;
     $(".v-cap", visor).textContent = `${f.col.num} ${f.col.t} · ${dos(f.n)}/${dos(f.col.lista.length)}`;
     $(".v-tot", visor).textContent = `${pos + 1} de ${todas.length}`;
-    [pos - 1, pos + 1].forEach((k) => { if (todas[k]) new Image().src = src(todas[k]); });
+    [pos - 1, pos + 1].forEach((k) => { if (todas[k]) new Image().src = grande(todas[k]); });
   }
   function abrir(i) { previo = document.activeElement; pos = i; pintar(); visor.classList.add("abierto"); visor.setAttribute("aria-hidden", "false"); root.style.overflow = "hidden"; parar(); $(".v-cerrar", visor).focus(); }
   function cerrar() { visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true"); if (!indice.classList.contains("abierto")) { root.style.overflow = ""; seguir(); } previo && previo.focus({ preventScroll: true }); }

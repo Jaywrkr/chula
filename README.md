@@ -10,11 +10,12 @@ Web tipo galería de colecciones (no tienda) de **Chula Streetwear**, la marca d
 - `calle/`, `azulejo/`, `estudio/` — una página por colección con todas sus fotos, elementos de marca detrás y "Siguiente colección" al final.
 - Las páginas se generan con un script (fuera del repo) a partir de `assets/fotos.json`; los datos de fotos van en `window.CHULA_COLS`.
 - `app.js` — scroll suave (Lenis, en `assets/vendor/`), textos que entran palabra por palabra, fotos que se revelan con máscara, parallax de los elementos de marca, barra que se esconde al bajar, paso entre páginas (la foto viaja de una página a la otra; en navegadores sin esa función, una cortina roja), "Ver todo" y visor.
-- `obturador.js` — la portada de la ráfaga de fotos: pantalla de carga que cuenta los cuadros y se abre como cortina de cámara (solo al llegar de afuera), mouse, dedo o inclinación del teléfono. `assets/frames/` — sus cuadros a 1280 px.
+- `obturador.js` — la portada de la ráfaga de fotos: pantalla de carga que cuenta los cuadros y se abre como cortina de cámara (solo al llegar de afuera), mouse, dedo o inclinación del teléfono. Usa las fotos medianas para la ráfaga y cambia a la grande cuando la foto se queda quieta.
 - Cursor propio con etiquetas (Dispara, Ver, Entrar, Siguiente) y sonido del obturador opcional (botón Sonido; apagado por defecto, se recuerda en el navegador), en `app.js`.
 - El CSS va dentro de cada página al generarla; el logo va una sola vez por página como símbolo.
 - `styles.css` — diseño. `assets/fonts/` — fuentes alojadas en el sitio.
-- `assets/img/` — fotos WebP: `nombre.webp` (1800 px) y `nombre-s.webp` (800 px).
+- `assets/img/` — fotos WebP por ancho real: `nombre-s.webp` (900 px), `nombre.webp` (1600 px) y `nombre-xl.webp` (2400 px, para fotos a pantalla completa y el visor).
+- `assets/arte/` — ilustraciones de la marca sacadas del Drive (tigres, corazón con serpiente, tigre trepando, chula en cursiva, "self love" en líneas, insignias C/estrella/corazón, corazón sagrado, logos de la collab) como máscaras para teñir en rojo, rosa o blanco; y las piezas Glam cromadas (logo y estrella) a color.
 - `assets/brand/` — logo, ícono, estrella, corazón y dibujos de Chula Collab.
 - `tools/version.mjs` — pone el hash del commit en el pie de cada página durante el build de Vercel.
 
